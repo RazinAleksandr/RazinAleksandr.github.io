@@ -17,9 +17,7 @@ export type Publication = {
   note?: string;
   abstract: string;
   image?: string;
-  /** "contain" for a figure that must not be cropped; photos fill their frame */
-  fit?: "contain";
-  /** set large, first in the list */
+  /** shown with its figure across the column */
   featured?: boolean;
   /** GitHub repo for the live star count; `stars` is the snapshot if the API is down */
   repo?: string;
@@ -40,7 +38,7 @@ export const publications: Publication[] = [
     year: "2026",
     note: "#1 Hugging Face Daily Paper",
     abstract:
-      "Sampling a diffusion model above its training resolution is slow, and super-resolution after decoding adds artifacts and latency. LUA is a small module that upscales the generator's latent before the VAE decode, in one feed-forward pass, with no changes to the base model and no extra diffusion stage. It works with the latents of SDXL, SD3 and FLUX. On FLUX at 2048², generation takes 37.0 s instead of 103.6 s on one RTX 6000 Ada.",
+      "A small module that upscales a diffusion model's latent before the VAE decode, in one feed-forward pass, with no change to the base model and no extra diffusion stage. It works with SDXL, SD3 and FLUX; on FLUX at 2048², generation takes 37.0 s instead of 103.6 s.",
     image: "pubs/lua.jpg",
     featured: true,
     repo: "vaskers5/LUA",
@@ -75,7 +73,6 @@ export const publications: Publication[] = [
     abstract:
       "Fine-tuning pretrained language models on structured, diverse online forum data to improve question answering in the programming domain.",
     image: "pubs/qa-model.png",
-    fit: "contain",
     links: [
       { label: "DOI", href: "https://doi.org/10.17586/2226-1494-2024-24-6-1024-1034" },
       { label: "Journal", href: "https://ntv.ifmo.ru/en/article/23225/gorbatovskiy_a.v._i_dr.uluchshenie_voprosno-otvetnyh_sistem_v_oblasti_programmirovaniya_s_doobucheniem_yazykovyh_modeley_na_strukturirovannyh_raznorodnyh_dannyh_onlayn-forumov.htm" },

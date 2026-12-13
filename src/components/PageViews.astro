@@ -15,14 +15,10 @@ const updated = views?.updatedAt.slice(0, 10);
 
 {views && (
   <span class="page-views" title={`Site page views recorded by Google Analytics since ${views.startDate}; updated ${updated}`}>
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
-      <circle cx="12" cy="12" r="3" />
-    </svg>
     <span>{count} views<span class="sr-only">, updated {updated}</span></span>
   </span>
 )}
 
 <style>
-  .page-views { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+  .page-views { font-variant-numeric: tabular-nums; }
 </style>

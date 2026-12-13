@@ -1,91 +1,53 @@
 ---
 /**
- * Above the fold: what I'm looking for, who and where, the summary as the CV
- * has it, the research interests, the ways to reach me, and Fig. 1 beside it. The strip of where
- * I've worked runs underneath (Logos.astro).
+ * The top of the page: the name and what I'm looking for, with the portrait
+ * beside them; then the summary as LinkedIn has it, and where to find me.
  */
 import { profile } from "../data/profile";
 import { inlineMd } from "../lib/inline";
 import Portrait from "./Portrait.astro";
-import Icon from "./Icon.astro";
 
 const base = import.meta.env.BASE_URL;
 const href = (p: string) => `${base}${p}`.replace(/\/{2,}/g, "/");
+const interests = profile.interests.map((x, k) => (k ? x.replace(/^\w/, (c) => c.toLowerCase()) : x.toLowerCase())).join(", ");
 ---
 
-<section class="hero" aria-label="About">
-  <div class="text">
-    <p class="seeking"><strong>{profile.seeking.what}</strong><span class="tags">{profile.seeking.tags.map((t, k) => <>{k > 0 && " · "}<span class="tag">{t}</span></>)}</span></p>
+<header class="hero">
+  <div class="who">
     <h1>{profile.name}</h1>
-    <p class="lede" set:html={inlineMd(profile.lede)} />
-    <p class="intro" set:html={inlineMd(profile.intro)} />
-
-    <p class="interests">Research interests: {profile.interests.map((x, k) => (k ? x.replace(/^\w/, (c) => c.toLowerCase()) : x.toLowerCase())).join(", ")}.</p>
-
-    <div class="actions">
-      <a class="btn solid" href={`mailto:${profile.email}`}><Icon name="mail" size={16} /> Email me</a>
-      <a class="btn" href={href("cv")}><Icon name="file" size={15} /> CV</a>
-      <ul class="profiles mono" aria-label="Profiles">
-        <li><a href={profile.links.scholar} target="_blank" rel="noopener">Scholar</a></li>
-        <li><a href={profile.links.github} target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href={profile.links.x} target="_blank" rel="noopener">X</a></li>
-        <li><a href={profile.links.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href={profile.links.huggingface} target="_blank" rel="noopener">Hugging Face</a></li>
-      </ul>
-    </div>
+    <p class="signal seeking">{profile.seeking.what} in {profile.seeking.areas}.</p>
   </div>
+  <Portrait src={href("portrait-900.jpg")} alt={`Portrait of ${profile.name}`} />
+</header>
 
-  <div class="fig">
-    <Portrait src={href("portrait-900.jpg")} alt={`Portrait of ${profile.name}`} />
-  </div>
-</section>
+<div class="bio">
+  <p set:html={inlineMd(`${profile.lede} ${profile.intro}`)} />
+  <p>Research interests: {interests}.</p>
+  <p class="dots links">
+    <a href={`mailto:${profile.email}`}>Email</a>
+    <a href={href("cv")}>CV</a>
+    <a href={profile.links.scholar} target="_blank" rel="noopener">Google Scholar</a>
+    <a href={profile.links.github} target="_blank" rel="noopener">GitHub</a>
+    <a href={profile.links.x} target="_blank" rel="noopener">X</a>
+    <a href={profile.links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+    <a href={profile.links.huggingface} target="_blank" rel="noopener">Hugging Face</a>
+  </p>
+</div>
 
 <style>
   .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 40px 64px;
-    padding-top: 56px;
-    align-items: start;
+    display: grid; grid-template-columns: minmax(0, 1fr) 176px; gap: 28px; align-items: end;
+    padding-top: 72px;
   }
-  .text { padding-top: 4px; }
-  /* what I'm looking for: the first thing on the page, and the last (Base.astro) */
-  .seeking {
-    display: inline-grid; gap: 2px; margin-bottom: 30px; padding: 12px 18px 13px;
-    border-radius: 10px; background: var(--signal); color: #fff;
-  }
-  .seeking strong { font-size: 17px; font-weight: 600; line-height: 1.3; }
-  .seeking .tags { font-size: 14.5px; line-height: 1.4; opacity: .92; }
-  .seeking .tag { white-space: nowrap; }
-  h1 {
-    font-size: clamp(48px, 7.2vw, 84px);
-    line-height: .98;
-    letter-spacing: -.03em;
-    font-weight: 500;
-  }
-  .lede {
-    margin-top: 24px; max-width: 34ch;
-    font-family: var(--serif); font-size: clamp(21px, 2.1vw, 25px); line-height: 1.32;
-    letter-spacing: -.01em; color: var(--ink);
-    text-wrap: pretty;
-  }
-  .lede :global(a) { color: var(--ink); border-bottom: 1px solid var(--line-2); }
-  .lede :global(a:hover) { border-color: var(--ink); }
-  .intro { margin-top: 16px; max-width: 62ch; font-size: 16px; color: var(--ink-2); text-wrap: pretty; }
-  .intro :global(strong) { color: var(--ink); }
+  h1 { font-size: 30px; letter-spacing: -.015em; line-height: 1.15; }
+  .seeking { margin-top: 18px; font-size: 17px; line-height: 1.45; max-width: 30em; }
+  .bio { margin-top: 28px; color: var(--ink-2); }
+  .bio p + p { margin-top: 12px; }
+  .bio :global(strong) { color: var(--ink); font-weight: 600; }
+  .links { margin-top: 16px !important; color: var(--ink); }
 
-  .interests { margin-top: 14px; max-width: 62ch; font-size: 16px; color: var(--ink-2); }
-
-  .actions { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-  .profiles { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-left: 10px; }
-  .profiles a { color: var(--ink-2); }
-  .profiles a:hover { color: var(--accent); }
-
-  @media (max-width: 960px) {
-    .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: 32px 36px; }
-  }
-  @media (max-width: 760px) {
-    .hero { grid-template-columns: minmax(0, 1fr); padding-top: 28px; gap: 36px; }
-    .profiles { margin-left: 0; width: 100%; margin-top: 6px; }
+  @media (max-width: 560px) {
+    .hero { grid-template-columns: minmax(0, 1fr); padding-top: 32px; gap: 20px; }
+    .hero :global(.portrait) { order: -1; width: 132px; }
   }
 </style>

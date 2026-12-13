@@ -2,22 +2,19 @@
 
 Personal site — Astro, static, deployed to GitHub Pages by Actions.
 
-Paper and ink: a warm off-white page (or near-black, with the toggle), one
-blue for links and one orange that only ever means "live". Newsreader for names
-and headings, Inter for reading, JetBrains Mono for anything that is data.
+One column, the system's own typeface, black on white (or the reverse,
+following the OS). Links are underlined text and lists are plain lists. The
+only colour is red, and it only says what I'm looking for. No web fonts.
 
-The page reads top to bottom as a business card first: what I'm looking for
-(a research internship), who, where and with whom, the summary as the CV and
-LinkedIn have it, research interests, how to reach me, and a running strip
-of where I've worked. Then research (first,
-because it is the point), projects, experience, news and honours, and it ends where it began: the
-internship I'm looking for, and how to reach me. Every list is newest first.
+The page opens with the name and the internship I'm looking for, then the
+summary as LinkedIn has it, links, and a running strip of where I've worked.
+Then research (first, because it is the point), projects, experience,
+education, news and honours, and it ends where it began: the internship and
+my email. Every list is newest first.
 
-**Fig. 1** is the portrait under the diffusion process, set like a figure in
-a paper: the image, and under it the trajectory `x_1000 … x_0` as a strip of
-samples with a playhead. It loops on its own; move across it (or drag on
-glass) and the pointer is the timestep, noise on the left and the photograph
-on the right. Each noisy frame is a real sample of
+**The portrait** runs the forward diffusion process and back on a loop; move
+across it (or drag on glass) and the pointer is the timestep, noise on the
+left and the photograph on the right. Each noisy frame is a real sample of
 `x_t = sqrt(a_bar) x_0 + sqrt(1 - a_bar) e` with the cosine schedule.
 
 ## Running it
@@ -35,7 +32,7 @@ Node 22+. No other setup.
 
 | Route | What it is |
 | --- | --- |
-| `/` | Hero and Fig. 1, where I've worked, research, projects, experience, news & honours, contact |
+| `/` | Name and portrait, where I've worked, research, projects, experience, education, news, honours, contact |
 | `/cv` | The CV as a PDF, embedded, with a download button |
 
 ## Where the content lives
@@ -46,8 +43,8 @@ All of it is data, not markup — edit these and the page follows:
 | --- | --- |
 | `src/data/profile.ts` | name, role, the summary, research interests, what I'm looking for (`seeking`), links, CV file |
 | `src/data/logos.ts` | the strip of where I've worked, newest first |
-| `src/data/publications.ts` | papers, thumbnails, author marks, links; `featured` sets one large; `fit: "contain"` keeps a figure uncropped; `bibtex` is required on every entry |
-| `src/data/work.ts` | projects: featured entries and the "Also" list, each with its kind and my part |
+| `src/data/publications.ts` | papers, author marks, links; `featured` shows the paper's figure; `bibtex` is required on every entry |
+| `src/data/work.ts` | projects: things with a public link, each with what kind of work it was and my part |
 | `src/data/experience.ts` | experience and education, newest first; `org` can be a list of places, each with its own link |
 | `src/data/news.ts` | the dated `YYYY.MM` news list |
 | `src/data/awards.ts` | honours |
@@ -56,27 +53,22 @@ All of it is data, not markup — edit these and the page follows:
 `[text](href)` — and nothing else; the text is escaped first, so data files
 can't inject markup.
 
-**Work** entries say what kind of work each one is (Industry, Open source,
-Founder) and where it was done. Work done in a team also says "My part", so
-company work never reads as solo work; my own projects leave `role` empty.
-The TradingView figure is an illustration drawn in `CopilotFigure.astro`,
-not a screenshot.
+**Projects** are software and products with somewhere to go: a site, a repo,
+a launch post. Papers go in `publications.ts`; work with nothing public to
+link goes in `experience.ts`. Work done in a team says "My part", so company
+work never reads as solo work; my own projects leave `role` empty.
 
 **Logos** are written newest first. The strip runs left to right back in
 time and starts over after the oldest; it pauses under the pointer, and with
 reduced motion it holds still and scrolls by hand. Each stop shows the mark,
-the name, `from — to` and the title. Each entry uses `img` (a file in
-`public/logos/`), or `icon` (a brand mark from `Icon.astro`, set next to the
-name), or neither, in which case the name is set in the display serif. Marks
-are drawn in ink and take their own colour back on hover.
+the name, the dates and the title. Each entry uses `img` (a wordmark in
+`public/logos/`), `emblem` (a crest set next to the name; `ratio` if it is
+not square), `icon` (a mark from `Icon.astro`), or none of these. Marks are
+flattened to ink.
 
-**Figures** never leave a gap under them: a featured figure is mounted on a
-panel that runs as tall as its text, and a row's thumbnail fills the full
-height of its row. The figure and the title of a paper go to its project
-page when it has one.
-
-**Paper thumbnails** are paths relative to `public/` (e.g. `pubs/lua.jpg`)
-and get the site's base path at render time.
+**Paper figures** are paths relative to `public/` (e.g. `pubs/lua.jpg`)
+and get the site's base path at render time. The figure and the title of a
+paper go to its project page when it has one.
 
 **The CV** is `public/cv/Aleksandr_Razin_CV.pdf`. Replace the file and update
 `cv.updated` in `profile.ts`.
@@ -110,5 +102,4 @@ Content comes from the CV. These were verified independently:
 | LUA timing, author marks | [project page](https://razinaleksandr.github.io/latent-upscaling-adapter/) |
 | AI Copilot capabilities | [TradingView launch post](https://www.tradingview.com/blog/en/ai-copilot-now-on-tradingview-61231/) |
 | Real | [github.com/RazinAleksandr/real-app](https://github.com/RazinAleksandr/real-app), [real-agents.dev](https://real-agents.dev/) |
-
-`public/work/real-map.webp` is the hero image from real-agents.dev.
+| Saint Petersburg State University crest | [en.wikipedia.org, File:Coat of arms of SPbU.svg](https://en.wikipedia.org/wiki/File:Coat_of_arms_of_SPbU.svg) |

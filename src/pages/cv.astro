@@ -1,36 +1,33 @@
 ---
 import Base from "../layouts/Base.astro";
-import Icon from "../components/Icon.astro";
 import { profile } from "../data/profile";
 
 const base = import.meta.env.BASE_URL;
 const pdf = `${base}${profile.cv.file}`.replace(/\/{2,}/g, "/");
+const home = `${base}`.replace(/\/{2,}/g, "/");
 ---
 
 <Base current="cv" title={`CV — ${profile.name}`} description={`Curriculum vitae of ${profile.name}, ${profile.role} at ${profile.org} (PDF).`}>
   <section class="cv">
-    <div class="head">
-      <div>
-        <p class="label">Curriculum vitae · updated {profile.cv.updated}</p>
-        <h1>{profile.name}</h1>
-      </div>
-      <div class="acts">
-        <a class="btn solid" href={pdf} download><Icon name="download" size={15} /> Download PDF</a>
-        <a class="btn" href={pdf} target="_blank" rel="noopener">Open in a new tab</a>
-      </div>
-    </div>
-    <object class="pdf frame" data={`${pdf}#view=FitH`} type="application/pdf" aria-label="CV as PDF">
-      <p class="fallback">Your browser does not preview PDFs here — <a href={pdf} target="_blank" rel="noopener">open the CV</a> in a new tab.</p>
+    <p class="back"><a href={home}>← {profile.name}</a></p>
+    <h1>Curriculum vitae</h1>
+    <p class="dots acts">
+      <span>Updated {profile.cv.updated}</span>
+      <a href={pdf} download>Download PDF</a>
+      <a href={pdf} target="_blank" rel="noopener">Open in a new tab</a>
+    </p>
+    <object class="pdf" data={`${pdf}#view=FitH`} type="application/pdf" aria-label="CV as PDF">
+      <p class="fallback">Your browser does not preview PDFs here. <a href={pdf} target="_blank" rel="noopener">Open the CV</a> in a new tab.</p>
     </object>
   </section>
 </Base>
 
 <style>
-  .cv { padding-top: 40px; }
-  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 22px; }
-  h1 { margin-top: 8px; font-size: clamp(34px, 5vw, 48px); letter-spacing: -.02em; }
-  .acts { display: flex; gap: 10px; flex-wrap: wrap; }
-  .pdf { display: block; width: 100%; height: min(1180px, calc(100vh - 200px)); background: #fff; }
+  .cv { padding-top: 48px; }
+  .back { color: var(--muted); }
+  h1 { margin-top: 20px; font-size: 24px; }
+  .acts { margin-top: 6px; color: var(--muted); }
+  .acts a { color: var(--ink); }
+  .pdf { display: block; width: 100%; height: min(1100px, calc(100vh - 160px)); margin-top: 20px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
   .fallback { padding: 24px; color: var(--ink-2); }
-  @media (max-width: 720px) { .pdf { height: min(900px, calc(100vh - 160px)); } }
 </style>

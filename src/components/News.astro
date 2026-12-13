@@ -1,71 +1,33 @@
 ---
-/**
- * News, then honours: two dated lists, one under the other, so each reads on
- * its own clock. News is dated YYYY.MM; an honour is a point in a year.
- */
+/** News, then honours: two dated lists, one after the other. */
 import { news } from "../data/news";
 import { awards } from "../data/awards";
 import { inlineMd } from "../lib/inline";
 ---
 
 <section class="section" id="news" aria-labelledby="news-h">
-  <div class="section-head">
-    <h2 id="news-h">News &amp; honours</h2>
-  </div>
-
-  <div class="group">
-    <h3 class="label">News</h3>
-    <ul class="list">
-      {news.map((n) => (
-        <li>
-          <span class="date mono">{n.date}</span>
-          <span class="body" set:html={inlineMd(n.body)} />
-        </li>
-      ))}
-    </ul>
-  </div>
-
-  <div class="group" id="awards">
-    <h3 class="label">Honours</h3>
-    <ul class="list">
-      {awards.map((a) => (
-        <li>
-          <span class="date mono">{a.year}</span>
-          <span class="body">
-            {a.href
-              ? <a href={a.href} target="_blank" rel="noopener"><strong>{a.title}</strong></a>
-              : <strong>{a.title}</strong>}
-          </span>
-          <span class="detail">{a.detail}</span>
-        </li>
-      ))}
-    </ul>
-  </div>
+  <h2 id="news-h">News</h2>
+  <ul class="rows">
+    {news.map((n) => (
+      <li>
+        <span class="when">{n.date}</span>
+        <span class="what" set:html={inlineMd(n.body)} />
+      </li>
+    ))}
+  </ul>
 </section>
 
-<style>
-  .group + .group { margin-top: 40px; }
-  h3 { padding-bottom: 10px; }
-  /* the same three columns as Experience: date, what, the detail */
-  .list li {
-    display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 4px 28px; align-items: baseline;
-    padding: 12px 0; border-top: 1px solid var(--line);
-  }
-  #awards .list li { grid-template-columns: 130px minmax(0, 5fr) minmax(0, 6fr); }
-  .list li:last-child { border-bottom: 1px solid var(--line); }
-  .date { color: var(--muted); }
-  .body { font-size: 15.5px; color: var(--ink-2); max-width: 80ch; text-wrap: pretty; }
-  .body :global(strong) { color: var(--ink); font-weight: 600; }
-  .body :global(a) { color: var(--ink); border-bottom: 1px solid var(--line-2); }
-  .body :global(a strong) { color: inherit; }
-  .body :global(a:hover) { color: var(--accent); border-color: var(--accent); }
-  .detail { color: var(--muted); font-size: 15px; text-wrap: pretty; }
-  @media (max-width: 860px) {
-    .list li, #awards .list li { grid-template-columns: 110px minmax(0, 1fr); }
-    .detail { grid-column: 2; }
-  }
-  @media (max-width: 520px) {
-    .list li, #awards .list li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-    .detail { grid-column: 1; }
-  }
-</style>
+<section class="section" id="honours" aria-labelledby="honours-h">
+  <h2 id="honours-h">Honours</h2>
+  <ul class="rows">
+    {awards.map((a) => (
+      <li>
+        <span class="when">{a.year}</span>
+        <span>
+          <span class="what">{a.href ? <a href={a.href} target="_blank" rel="noopener">{a.title}</a> : a.title}</span>
+          <span class="more">{a.detail}</span>
+        </span>
+      </li>
+    ))}
+  </ul>
+</section>

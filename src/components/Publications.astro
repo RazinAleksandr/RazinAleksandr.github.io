@@ -1,19 +1,13 @@
 ---
 /**
- * Research, first on the page. Papers newest first: the featured one set
- * large, the rest as rows — figure, venue and honour, authors (me marked),
- * what they found, links. The figure and the title go to the project page
- * when there is one, else to the paper.
- *
- * A figure frame always runs the full height of its text, so nothing is left
- * hanging under a short image: the featured figure is mounted on a panel,
- * a row's figure fills its frame (or, if it must not be cropped, sits on its
- * own background colour).
+ * Research, first on the page. Papers newest first. The featured paper shows
+ * its figure across the column; every paper is its title (to the project
+ * page when there is one), authors with me in bold, venue, one or two
+ * sentences, and links.
  */
 import { publications, type Publication } from "../data/publications";
 import { profile } from "../data/profile";
 import { liveStars } from "../lib/stars";
-import Icon from "./Icon.astro";
 
 const base = import.meta.env.BASE_URL;
 const src = (p: string) => `${base}${p}`.replace(/\/{2,}/g, "/");
@@ -22,10 +16,7 @@ const main = (p: Publication) => p.links.find((l) => l.label === "Project page")
 ---
 
 <section class="section" id="research" aria-labelledby="research-h">
-  <div class="section-head">
-    <h2 id="research-h">Research</h2>
-    <span class="aside"><a href={profile.links.scholar} target="_blank" rel="noopener">Google Scholar ↗</a></span>
-  </div>
+  <h2 id="research-h">Research</h2>
 
   <ol class="pubs">
     {publications.map((p, i) => {
@@ -33,89 +24,56 @@ const main = (p: Publication) => p.links.find((l) => l.label === "Project page")
       const to = main(p);
       return (
         <li class:list={["pub", p.featured && "featured"]}>
-          <a class:list={["fig", p.featured ? "panel" : "frame", p.fit]} href={to?.href ?? "#"} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-            {p.image && <img src={src(p.image)} alt="" loading={p.featured ? "eager" : "lazy"} decoding="async" />}
-          </a>
-          <div class="text">
-            <p class="venue mono">
-              <span class="badge">{p.venue} {p.year}</span>
-              {p.note && <span class="honour">{p.note}</span>}
-            </p>
-            <h3>
-              {to ? <a href={to.href} target="_blank" rel="noopener">{p.title}</a> : p.title}
-              {n > 0 && <span class="stars mono" title="GitHub stars"><Icon name="star" size={12} /> {n}</span>}
-            </h3>
-            <p class="authors">
-              {p.authors.map((a, k) => <>{k > 0 && ", "}{a.me ? <b>{a.name}</b> : a.name}{a.mark && <sup>{a.mark}</sup>}</>)}
-            </p>
-            <p class="abstract">{p.abstract}</p>
-            <div class="links">
-              {p.links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
-              <button type="button" data-bib={i} aria-expanded="false" aria-controls={`bib-${i}`}>BibTeX</button>
-            </div>
-            <pre class="bib" id={`bib-${i}`} hidden><code>{p.bibtex}</code></pre>
-          </div>
+          {p.featured && p.image && (
+            <a class="fig" href={to?.href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src={src(p.image)} alt="" decoding="async" />
+            </a>
+          )}
+          <h3>{to ? <a href={to.href} target="_blank" rel="noopener">{p.title}</a> : p.title}</h3>
+          <p class="authors">
+            {p.authors.map((a, k) => <>{k > 0 && ", "}{a.me ? <b>{a.name}</b> : a.name}{a.mark && <sup>{a.mark}</sup>}</>)}
+          </p>
+          <p class="venue"><i>{p.venue} {p.year}</i>{p.note && <>, <span class="honour">{p.note}</span></>}</p>
+          <p class="abstract">{p.abstract}</p>
+          <p class="dots links">
+            {p.links.map((l) => (
+              <a href={l.href} target="_blank" rel="noopener">{l.label}{l.label === "Code" && n > 0 && <span class="n"> ({n} ★)</span>}</a>
+            ))}
+            <button type="button" data-bib={i} aria-expanded="false" aria-controls={`bib-${i}`}>BibTeX</button>
+          </p>
+          <pre class="bib" id={`bib-${i}`} hidden><code>{p.bibtex}</code></pre>
         </li>
       );
     })}
   </ol>
-  <p class="legend mono"><sup>*</sup> equal contribution · <sup>†</sup> corresponding author</p>
+  <p class="legend"><sup>*</sup> equal contribution, <sup>†</sup> corresponding author. All papers on <a href={profile.links.scholar} target="_blank" rel="noopener">Google Scholar</a>.</p>
 </section>
 
 <style>
-  .pubs { display: grid; }
-  .pub {
-    display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px;
-    padding: 26px 0; border-bottom: 1px solid var(--line);
-  }
-  .pub.featured { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 40px; padding: 4px 0 40px; }
-
-  /* a row's figure: fills the full height of its text */
-  .fig { display: block; min-height: 132px; }
-  .fig.frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .fig.contain { background: #fff; }
-  .fig.contain img { object-fit: contain; }
-  /* the featured figure: mounted on a panel that runs as tall as the text */
-  .fig.panel {
-    display: flex; align-items: center; justify-content: center;
-    padding: clamp(16px, 2.6vw, 32px);
-    border-radius: var(--radius); background: var(--bg-2);
-  }
-  .fig.panel img { height: auto; border-radius: 6px; box-shadow: var(--shadow); transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
-  .fig.panel:hover img { transform: translateY(-2px); }
-
-  .venue { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .badge { padding: 3px 8px; border-radius: 5px; background: var(--ink); color: var(--bg); font-size: 11.5px; letter-spacing: .03em; }
-  .honour { color: var(--hot); font-size: 12px; }
-
-  h3 { margin-top: 10px; font-size: 21px; line-height: 1.25; text-wrap: pretty; }
-  .featured h3 { font-size: clamp(24px, 2.5vw, 30px); line-height: 1.15; }
-  h3 a { color: var(--ink); }
-  h3 a:hover { color: var(--accent); }
-  .stars { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; color: var(--muted); font-size: 12px; vertical-align: middle; }
-
-  .authors { margin-top: 6px; font-size: 14.5px; color: var(--muted); }
+  .pub + .pub { margin-top: 26px; }
+  .featured { padding-bottom: 6px; }
+  .fig { display: block; margin-bottom: 16px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #faf9f7; }
+  .fig img { width: 100%; height: auto; }
+  h3 { font-size: 16px; line-height: 1.4; }
+  h3 a { text-decoration: none; }
+  h3 a:hover { text-decoration: underline; }
+  .featured h3 { font-size: 18px; }
+  .authors { margin-top: 3px; color: var(--muted); }
   .authors b { color: var(--ink); font-weight: 600; }
-  .authors sup { font-family: var(--mono); font-size: 10px; margin-left: 1px; }
-  .abstract { margin-top: 10px; font-size: 15px; color: var(--ink-2); max-width: 70ch; text-wrap: pretty; }
-  .featured .abstract { font-size: 16px; }
-
-  .pub .links { margin-top: 14px; }
+  .authors sup { font-size: 10px; margin-left: 1px; }
+  .venue { color: var(--ink-2); }
+  .honour { color: var(--ink); font-weight: 600; }
+  .abstract { margin-top: 6px; color: var(--ink-2); }
+  .links { margin-top: 6px; }
+  .links button { text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: .18em; }
+  .links button:hover { text-decoration-color: currentColor; }
+  .n { color: var(--muted); }
   .bib {
-    margin: 14px 0 0; padding: 14px 16px;
-    background: var(--bg-2); border-radius: 8px;
-    overflow-x: auto; font-family: var(--mono); font-size: 12px; line-height: 1.55; color: var(--ink-2);
+    margin-top: 10px; padding: 12px 14px; border-radius: 6px; background: var(--tint);
+    overflow-x: auto; font-size: 12.5px; line-height: 1.55; color: var(--ink-2);
   }
-  .legend { margin-top: 14px; color: var(--muted); font-size: 11.5px; }
-
-  @media (max-width: 860px) {
-    .pub.featured { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-  }
-  @media (max-width: 640px) {
-    .pub { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-    .fig { max-width: 320px; aspect-ratio: 5 / 3; min-height: 0; }
-    .fig.panel { max-width: none; aspect-ratio: auto; }
-  }
+  .legend { margin-top: 22px; font-size: 13.5px; color: var(--muted); }
+  .legend sup { font-size: 10px; }
 </style>
 
 <script>

@@ -20,7 +20,7 @@ const span = (o: (typeof orgs)[number]) => `${md(o.from)}–${md(o.to)}`;
 ---
 
 <section class="strip" aria-label="Where I've worked">
-  <p class="label">Where I've worked</p>
+  <p class="cap">Where I've worked</p>
   <div class="marquee">
     <ul class="track">
       {[0, 1].map((copy) =>
@@ -31,14 +31,14 @@ const span = (o: (typeof orgs)[number]) => `${md(o.from)}–${md(o.to)}`;
                 {o.img ? (
                   <img src={src(o.img)} alt={o.name} class={!o.brand && o.img.endsWith(".png") ? "raster" : ""} style={`aspect-ratio: ${o.ratio ?? 3}`} />
                 ) : o.emblem ? (
-                  <><img class="emblem" src={src(o.emblem)} alt="" style="aspect-ratio: 1" /><span class="name">{o.name}</span></>
+                  <><img class="emblem" src={src(o.emblem)} alt="" style={`aspect-ratio: ${o.ratio ?? 1}`} /><span class="name">{o.name}</span></>
                 ) : o.icon ? (
                   <><Icon name={o.icon} size={22} /><span class="name">{o.name}</span></>
                 ) : (
                   <span class="word">{o.name}</span>
                 )}
               </span>
-              <span class="mono when">{span(o)}</span>
+              <span class="when">{span(o)}</span>
               <span class="role">{o.role}</span>
             </a>
           </li>
@@ -49,8 +49,8 @@ const span = (o: (typeof orgs)[number]) => `${md(o.from)}–${md(o.to)}`;
 </section>
 
 <style>
-  .strip { margin-top: 48px; padding: 18px 0 20px; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line); }
-  .label { margin-bottom: 16px; }
+  .strip { margin-top: 44px; }
+  .cap { margin-bottom: 14px; font-size: 14px; color: var(--muted); }
   /* a real scroll container: the drift below is just scrollLeft, so the wheel,
      a trackpad swipe, a drag and a swipe on glass all work on the same axis */
   .marquee {
@@ -59,52 +59,28 @@ const span = (o: (typeof orgs)[number]) => `${md(o.from)}–${md(o.to)}`;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
     cursor: grab;
-    -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-            mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+            mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   }
   .marquee::-webkit-scrollbar { display: none; }
   .marquee.dragging { cursor: grabbing; }
-  .track { display: flex; width: max-content; gap: 64px; padding-right: 64px; }
+  .track { display: flex; width: max-content; gap: 52px; padding-right: 52px; }
 
-  .stop { display: grid; gap: 7px; justify-items: start; color: var(--ink); white-space: nowrap; }
-  /* every mark sits back until the pointer picks that stop out of the strip */
-  .mark {
-    height: 30px; display: inline-flex; align-items: center; gap: 8px;
-    color: var(--ink); opacity: .58; transition: opacity .18s;
-  }
+  .stop { display: grid; gap: 4px; justify-items: start; white-space: nowrap; text-decoration: none; color: var(--ink); }
+  .mark { height: 28px; display: inline-flex; align-items: center; gap: 8px; opacity: .62; transition: opacity .18s; }
   .stop:hover .mark, .stop:focus-visible .mark { opacity: 1; }
-  /* a mark in its own colours is never held back — that is the point of it */
-  .mark.brand { opacity: 1; }
-  /* On paper, monochrome marks use a dark graphite ink. */
-  :global(:root:not([data-theme="dark"])) .mark img:not(.brand) { filter: brightness(0) opacity(.62); }
-  :global(:root:not([data-theme="dark"])) .mark img.brand { filter: brightness(0) opacity(.62); }
-  /* The supplied INSAIT wordmark already has red AI. Restore just that slice
-     over the graphite base so the original brand colours survive on paper. */
-  :global(:root:not([data-theme="dark"])) .mark.brand { position: relative; }
-  :global(:root:not([data-theme="dark"])) .mark.brand::after {
-    content: ""; position: absolute; inset: 0;
-    background: url("/logos/insait.png") center / contain no-repeat;
-    clip-path: inset(0 18% 0 50%);
-    pointer-events: none;
-  }
-  /* nothing to hover with on a touch screen — there the marks stay lit */
-  @media (hover: none) { .mark { opacity: 1; } }
-  .mark img { height: 26px; width: auto; }
-  /* black-on-transparent wordmarks become cream on the dark ground */
-  .mark img.raster { filter: grayscale(1) invert(1) brightness(1.05); opacity: .92; }
-  /* a crest is square, so it needs the extra height to carry a wordmark's
-     weight; flattened to cream, like every other mark in the strip */
-  .mark img.emblem { height: 30px; filter: brightness(0) invert(1); opacity: .92; }
-  .mark svg { color: var(--ink); }
-  .name { font-family: var(--serif); font-weight: 600; font-size: 20px; }
-  .word { font-family: var(--serif); font-size: 22px; line-height: 26px; }
-  .when { color: var(--muted); }
-  /* an empty role still holds its line, so every mark sits on the same baseline */
-  .role { font-size: 15px; line-height: 1.2; color: var(--ink-2); min-height: 1.2em; }
+  @media (hover: none) { .mark { opacity: .8; } }
+  /* every mark is flattened to ink, so the strip reads as one row */
+  .mark img { height: 22px; width: auto; filter: brightness(0); }
+  .mark img.emblem { height: 28px; }
+  @media (prefers-color-scheme: dark) { .mark img { filter: brightness(0) invert(1); } }
+  .mark :global(svg) { color: var(--ink); }
+  .name, .word { font-size: 17px; font-weight: 600; letter-spacing: -.005em; }
+  .when { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .role { font-size: 14px; color: var(--ink-2); min-height: 1.2em; }
 
   /* Reduced motion stills the drift, and then one copy is enough. It stays a
-     strip either way: still scrollable, just pushed by hand. Turning it into a
-     wrapped block instead left nothing to move at all, which reads as broken. */
+     strip either way: still scrollable, just pushed by hand. */
   @media (prefers-reduced-motion: reduce) {
     .track li[aria-hidden="true"] { display: none; }
     .track { padding-right: 0; }
