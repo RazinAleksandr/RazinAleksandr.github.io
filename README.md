@@ -6,11 +6,12 @@ Paper and ink: a warm off-white page (or near-black, with the toggle), one
 blue for links and one orange that only ever means "live". Newsreader for names
 and headings, Inter for reading, JetBrains Mono for anything that is data.
 
-The page reads top to bottom as a business card first: who, where and with
-whom, the summary as the CV and LinkedIn have it, research interests, how to
-reach me, and a running strip of where I've worked. Then research (first,
-because it is the point), projects, experience, news and honours, and a
-contact block. Every list is newest first.
+The page reads top to bottom as a business card first: what I'm looking for
+(a research internship), who, where and with whom, the summary as the CV and
+LinkedIn have it, research interests, how to reach me, and a running strip
+of where I've worked. Then research (first,
+because it is the point), projects, experience, news and honours, and it ends where it began: the
+internship I'm looking for, and how to reach me. Every list is newest first.
 
 **Fig. 1** is the portrait under the diffusion process, set like a figure in
 a paper: the image, and under it the trajectory `x_1000 … x_0` as a strip of
@@ -43,11 +44,11 @@ All of it is data, not markup — edit these and the page follows:
 
 | File | What it drives |
 | --- | --- |
-| `src/data/profile.ts` | name, role, the summary, research interests, links, CV file |
+| `src/data/profile.ts` | name, role, the summary, research interests, what I'm looking for (`seeking`), links, CV file |
 | `src/data/logos.ts` | the strip of where I've worked, newest first |
-| `src/data/publications.ts` | papers, thumbnails, author marks, links; `featured` sets one large with my part and the numbers; `bibtex` is required on every entry |
+| `src/data/publications.ts` | papers, thumbnails, author marks, links; `featured` sets one large; `fit: "contain"` keeps a figure uncropped; `bibtex` is required on every entry |
 | `src/data/work.ts` | projects: featured entries and the "Also" list, each with its kind and my part |
-| `src/data/experience.ts` | experience and education, newest first |
+| `src/data/experience.ts` | experience and education, newest first; `org` can be a list of places, each with its own link |
 | `src/data/news.ts` | the dated `YYYY.MM` news list |
 | `src/data/awards.ts` | honours |
 
@@ -67,6 +68,11 @@ the name, `from — to` and the title. Each entry uses `img` (a file in
 `public/logos/`), or `icon` (a brand mark from `Icon.astro`, set next to the
 name), or neither, in which case the name is set in the display serif. Marks
 are drawn in ink and take their own colour back on hover.
+
+**Figures** never leave a gap under them: a featured figure is mounted on a
+panel that runs as tall as its text, and a row's thumbnail fills the full
+height of its row. The figure and the title of a paper go to its project
+page when it has one.
 
 **Paper thumbnails** are paths relative to `public/` (e.g. `pubs/lua.jpg`)
 and get the site's base path at render time.

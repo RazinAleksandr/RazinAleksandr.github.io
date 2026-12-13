@@ -36,4 +36,5 @@ export const orgs: Org[] = [
   { name: "Huawei", role: "Research Scientist", from: "2023.05", to: "2025.04", href: "https://www.huawei.com/", icon: "huawei" },
   { name: "ITMO University", role: "Deep Learning Engineer", from: "2022.06", to: "2023.05", href: "https://www.topuniversities.com/universities/itmo-university", img: "logos/itmo.svg", ratio: 317 / 39 },
   { name: "Mining University", role: "Research Intern", from: "2021.01", to: "2021.12", href: "https://www.topuniversities.com/universities/saint-petersburg-mining-university", emblem: "logos/mining.png" },
+  { name: "Saint Petersburg State University", role: "Mathematics Teacher", from: "2020.01", to: "2021.05", href: "https://www.topuniversities.com/universities/saint-petersburg-state-university" },
 ];

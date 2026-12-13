@@ -75,17 +75,6 @@ export const featured: Work[] = [
 
 export const more: Work[] = [
   {
-    kind: "Open source",
-    when: "2026",
-    where: "Solo project",
-    title: "vastkit",
-    summary: "An agent skill that lets a coding agent rent Vast.ai GPUs under a cost cap, run jobs on them and stop the billing when it's done.",
-    role: "",
-    links: [{ label: "GitHub", href: "https://github.com/RazinAleksandr/vastkit" }],
-    repo: "RazinAleksandr/vastkit",
-    stars: 3,
-  },
-  {
     kind: "Founder",
     when: "2025",
     where: "Founder, lead ML engineer",

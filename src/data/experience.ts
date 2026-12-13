@@ -4,11 +4,14 @@
  */
 export type Stop = {
   when: string;
-  org: string;
+  /** one place, or several, each with its own link and the separator before it */
+  org: string | { name: string; href?: string; sep?: string }[];
   href?: string;
   role: string;
   line?: string;
 };
+
+const QS = (slug: string) => `https://www.topuniversities.com/universities/${slug}`;
 
 export const experience: Stop[] = [
   {
@@ -58,12 +61,23 @@ export const experience: Stop[] = [
     role: "Research Intern",
     line: "On-device detection and segmentation for pipeline-inspection robots.",
   },
+  {
+    when: "2020 — 2021",
+    org: "Saint Petersburg State University",
+    href: QS("saint-petersburg-state-university"),
+    role: "Mathematics Teacher, part-time",
+    line: "Taught olympiad-level mathematics and programming to students preparing for university entrance exams.",
+  },
 ];
 
 export const education: Stop[] = [
   {
     when: "2026 — now",
-    org: "INSAIT, Sofia University · ETH Zürich",
+    org: [
+      { name: "INSAIT", href: "https://insait.ai/" },
+      { name: "Sofia University", href: QS("sofia-university-st-kliment-ohridski"), sep: ", " },
+      { name: "ETH Zürich", href: QS("eth-zurich"), sep: " · " },
+    ],
     role: "PhD Computer Science, ELLIS PhD Programme",
     line: "Advisors: Jinjin Gu (INSAIT), Marc Pollefeys (ETH Zürich).",
   },

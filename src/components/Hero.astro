@@ -15,7 +15,12 @@ const href = (p: string) => `${base}${p}`.replace(/\/{2,}/g, "/");
 
 <section class="hero" aria-label="About">
   <div class="text">
-    <p class="eyebrow label"><span class="live" aria-hidden="true"></span> <span>{profile.role} · <a href={profile.orgHref} target="_blank" rel="noopener">{profile.org}</a> · ELLIS PhD</span><span class="loc">· {profile.location}</span></p>
+    <a class="seeking" href="#contact">
+      <span class="live" aria-hidden="true"></span>
+      <span class="s-text"><strong>{profile.seeking.what}</strong><span class="s-areas">{profile.seeking.tags.join(" · ")}</span></span>
+      <span class="arr" aria-hidden="true">→</span>
+    </a>
+    <p class="eyebrow label"><span>{profile.role} · <a href={profile.orgHref} target="_blank" rel="noopener">{profile.org}</a> · ELLIS PhD</span><span class="loc">· {profile.location}</span></p>
     <h1>{profile.name}</h1>
     <p class="lede" set:html={inlineMd(profile.lede)} />
     <p class="intro" set:html={inlineMd(profile.intro)} />
@@ -52,6 +57,19 @@ const href = (p: string) => `${base}${p}`.replace(/\/{2,}/g, "/");
     align-items: start;
   }
   .text { padding-top: 4px; }
+  /* what I'm looking for — first thing on the page, and the last (Base.astro) */
+  .seeking {
+    display: inline-grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px;
+    margin-bottom: 28px; padding: 10px 16px 10px 14px;
+    border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper);
+    color: var(--ink); transition: border-color .15s, box-shadow .15s;
+  }
+  .s-text { display: grid; gap: 1px; }
+  .seeking strong { font-size: 15.5px; font-weight: 600; line-height: 1.35; }
+  .s-areas { font-size: 14px; line-height: 1.4; color: var(--muted); }
+  .seeking .arr { color: var(--hot); font-size: 17px; transition: transform .15s; }
+  .seeking:hover { border-color: var(--hot); box-shadow: var(--shadow); }
+  .seeking:hover .arr { transform: translateX(3px); }
   .eyebrow { display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; }
   .eyebrow a { color: inherit; border-bottom: 1px solid var(--line-2); }
   .eyebrow a:hover { color: var(--ink); border-color: var(--ink); }

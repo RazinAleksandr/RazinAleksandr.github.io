@@ -23,6 +23,13 @@ export const profile = {
 
   interests: ["Visual agents", "Generative world models", "Embodied AI"],
 
+  /** what I'm looking for: said at the top of the page and again at the end */
+  seeking: {
+    what: "Looking for a research internship",
+    areas: "generative computer vision, avatars and world models",
+    tags: ["Generative computer vision", "Avatars", "World models"],
+  },
+
   tagline: "Visual agents, generative world models and embodied AI.",
 
   links: {

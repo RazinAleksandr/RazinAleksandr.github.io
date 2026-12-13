@@ -7,7 +7,7 @@ import Icon from "../components/Icon.astro";
 interface Props { title?: string; description?: string; current?: string }
 const {
   title = `${profile.name} — Research Scientist at INSAIT`,
-  description = `${profile.name} is a ${profile.role} at ${profile.org} and an ELLIS PhD researcher working on visual agents, generative world models and embodied AI. First and corresponding author of LUA (ECCV 2026).`,
+  description = `${profile.name} is a ${profile.role} at ${profile.org} and an ELLIS PhD researcher working on visual agents, generative world models and embodied AI. First and corresponding author of LUA (ECCV 2026). ${profile.seeking.what} in ${profile.seeking.areas}.`,
   current = "home",
 } = Astro.props;
 
@@ -139,15 +139,15 @@ const year = new Date().getFullYear();
     <footer class="wrap foot" id="contact">
       {home && (
         <div class="cta">
-          <h2>Let's talk.</h2>
-          <p>
-            I'm glad to hear from people working on visual agents, generative world models and embodied AI:
-            research collaborations, talks, or comparing notes. Email is best; I also post on X.
+          <p class="cta-k label"><span class="live" aria-hidden="true"></span> Open to internships</p>
+          <h2>{profile.seeking.what}.</h2>
+          <p class="cta-p">
+            In {profile.seeking.areas}. If your team works on any of these, I'd be glad to talk:
+            email is the fastest way to reach me, and the CV has the details.
           </p>
           <div class="cta-row">
             <a class="btn solid" href={`mailto:${profile.email}`}><Icon name="mail" size={16} /> {profile.email}</a>
-            <button class="btn copy" type="button" data-copy={profile.email} aria-label="Copy email address">Copy</button>
-            <a class="btn" href={profile.links.x} target="_blank" rel="noopener"><Icon name="x" size={14} /> Follow {profile.handles.x}</a>
+            <a class="btn" href={href("cv")}><Icon name="file" size={15} /> CV</a>
           </div>
         </div>
       )}
@@ -235,10 +235,10 @@ const year = new Date().getFullYear();
 
   .foot { padding-top: 96px; padding-bottom: 40px; }
   .cta { padding: 44px 0 52px; border-top: 1px solid var(--line-2); }
-  .cta h2 { font-size: clamp(40px, 6vw, 64px); letter-spacing: -.02em; }
-  .cta p { margin-top: 14px; max-width: 620px; font-size: 18px; color: var(--ink-2); }
+  .cta-k { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .cta h2 { max-width: 16ch; font-size: clamp(36px, 5.4vw, 60px); line-height: 1.04; letter-spacing: -.02em; text-wrap: balance; }
+  .cta-p { margin-top: 14px; max-width: 620px; font-size: 18px; color: var(--ink-2); }
   .cta-row { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; }
-  .copy { min-width: 76px; justify-content: center; }
   .foot-row {
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 28px;
     padding-top: 18px; border-top: 1px solid var(--line);

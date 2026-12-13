@@ -23,7 +23,11 @@ const groups: [string, Stop[]][] = [["Experience", experience], ["Education", ed
           <li>
             <span class="when mono">{s.when === "2026 — now" && i === 0 && <span class="live" aria-hidden="true"></span>}{s.when}</span>
             <span class="what">
-              <span class="org">{s.href ? <a href={s.href} target="_blank" rel="noopener">{s.org}</a> : s.org}</span>
+              <span class="org">
+                {typeof s.org === "string"
+                  ? (s.href ? <a href={s.href} target="_blank" rel="noopener">{s.org}</a> : s.org)
+                  : s.org.map((o) => <>{o.sep}{o.href ? <a href={o.href} target="_blank" rel="noopener">{o.name}</a> : o.name}</>)}
+              </span>
               <span class="role">{s.role}</span>
             </span>
             {s.line && <span class="line">{s.line}</span>}
@@ -46,8 +50,8 @@ const groups: [string, Stop[]][] = [["Experience", experience], ["Education", ed
   .when { color: var(--muted); display: inline-flex; align-items: center; gap: 8px; }
   .what { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; }
   .org { font-weight: 600; color: var(--ink); }
-  .org a { color: var(--ink); }
-  .org a:hover { color: var(--accent); }
+  .org a { color: var(--ink); border-bottom: 1px solid var(--line-2); }
+  .org a:hover { color: var(--accent); border-color: var(--accent); }
   .role { color: var(--ink-2); }
   .line { color: var(--muted); font-size: 15px; text-wrap: pretty; }
 
