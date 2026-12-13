@@ -16,11 +16,11 @@ const md = (d: string) => {
   const m = /^(\d{4})\.(\d{2})$/.exec(d);
   return m ? `${m[2]}.${m[1]}` : d;
 };
-const span = (o: (typeof orgs)[number]) => `${md(o.from)} — ${md(o.to)}`;
+const span = (o: (typeof orgs)[number]) => `${md(o.from)}–${md(o.to)}`;
 ---
 
 <section class="strip" aria-label="Where I've worked">
-  <p class="label">Where I've worked <span class="dir">· newest first</span></p>
+  <p class="label">Where I've worked</p>
   <div class="marquee">
     <ul class="track">
       {[0, 1].map((copy) =>
@@ -51,7 +51,6 @@ const span = (o: (typeof orgs)[number]) => `${md(o.from)} — ${md(o.to)}`;
 <style>
   .strip { margin-top: 48px; padding: 18px 0 20px; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line); }
   .label { margin-bottom: 16px; }
-  .dir { color: var(--muted); opacity: .7; }
   /* a real scroll container: the drift below is just scrollLeft, so the wheel,
      a trackpad swipe, a drag and a swipe on glass all work on the same axis */
   .marquee {

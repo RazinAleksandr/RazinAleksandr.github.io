@@ -10,7 +10,7 @@ export const awards: Award[] = [
   },
   {
     year: "2023",
-    title: "Kaggle — OTTO Multi-Objective Recommender System",
+    title: "Kaggle, OTTO Multi-Objective Recommender System",
     detail: "Bronze medal, top 10% of 2,574 teams.",
     href: "https://www.kaggle.com/alexandrrazin/competitions",
   },
@@ -26,7 +26,7 @@ export const awards: Award[] = [
   },
   {
     year: "2018",
-    title: "Russian Olympiad in Physics & Mathematics, “Star”",
+    title: "Russian Olympiad in Physics & Mathematics, \"Star\"",
     detail: "Prize holder on the spacecraft track, top 2% of ~8,000 entrants.",
   },
   {

@@ -56,10 +56,11 @@ All of it is data, not markup — edit these and the page follows:
 `[text](href)` — and nothing else; the text is escaped first, so data files
 can't inject markup.
 
-**Work** entries say what kind of work each one is (Research, Industry,
-Open source, Founder, Competition), where it was done and, under "My part",
-what I did — so company work never reads as solo work. The TradingView figure
-is an illustration drawn in `CopilotFigure.astro`, not a screenshot.
+**Work** entries say what kind of work each one is (Industry, Open source,
+Founder) and where it was done. Work done in a team also says "My part", so
+company work never reads as solo work; my own projects leave `role` empty.
+The TradingView figure is an illustration drawn in `CopilotFigure.astro`,
+not a screenshot.
 
 **Logos** are written newest first. The strip runs left to right back in
 time and starts over after the oldest; it pauses under the pointer, and with

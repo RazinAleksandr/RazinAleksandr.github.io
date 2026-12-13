@@ -1,7 +1,7 @@
 ---
 /**
- * Above the fold: who and where, the summary as the CV has it, the research
- * interests, the ways to reach me — and Fig. 1 beside it. The strip of where
+ * Above the fold: what I'm looking for, who and where, the summary as the CV
+ * has it, the research interests, the ways to reach me, and Fig. 1 beside it. The strip of where
  * I've worked runs underneath (Logos.astro).
  */
 import { profile } from "../data/profile";
@@ -15,20 +15,12 @@ const href = (p: string) => `${base}${p}`.replace(/\/{2,}/g, "/");
 
 <section class="hero" aria-label="About">
   <div class="text">
-    <a class="seeking" href="#contact">
-      <span class="live" aria-hidden="true"></span>
-      <span class="s-text"><strong>{profile.seeking.what}</strong><span class="s-areas">{profile.seeking.tags.join(" · ")}</span></span>
-      <span class="arr" aria-hidden="true">→</span>
-    </a>
-    <p class="eyebrow label"><span>{profile.role} · <a href={profile.orgHref} target="_blank" rel="noopener">{profile.org}</a> · ELLIS PhD</span><span class="loc">· {profile.location}</span></p>
+    <p class="seeking"><strong>{profile.seeking.what}</strong><span class="tags">{profile.seeking.tags.map((t, k) => <>{k > 0 && " · "}<span class="tag">{t}</span></>)}</span></p>
     <h1>{profile.name}</h1>
     <p class="lede" set:html={inlineMd(profile.lede)} />
     <p class="intro" set:html={inlineMd(profile.intro)} />
 
-    <div class="interests">
-      <span class="label">Research interests</span>
-      <ul>{profile.interests.map((i) => <li>{i}</li>)}</ul>
-    </div>
+    <p class="interests">Research interests: {profile.interests.map((x, k) => (k ? x.replace(/^\w/, (c) => c.toLowerCase()) : x.toLowerCase())).join(", ")}.</p>
 
     <div class="actions">
       <a class="btn solid" href={`mailto:${profile.email}`}><Icon name="mail" size={16} /> Email me</a>
@@ -57,24 +49,15 @@ const href = (p: string) => `${base}${p}`.replace(/\/{2,}/g, "/");
     align-items: start;
   }
   .text { padding-top: 4px; }
-  /* what I'm looking for — first thing on the page, and the last (Base.astro) */
+  /* what I'm looking for: the first thing on the page, and the last (Base.astro) */
   .seeking {
-    display: inline-grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px;
-    margin-bottom: 28px; padding: 10px 16px 10px 14px;
-    border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper);
-    color: var(--ink); transition: border-color .15s, box-shadow .15s;
+    display: inline-grid; gap: 2px; margin-bottom: 30px; padding: 12px 18px 13px;
+    border-radius: 10px; background: var(--signal); color: #fff;
   }
-  .s-text { display: grid; gap: 1px; }
-  .seeking strong { font-size: 15.5px; font-weight: 600; line-height: 1.35; }
-  .s-areas { font-size: 14px; line-height: 1.4; color: var(--muted); }
-  .seeking .arr { color: var(--hot); font-size: 17px; transition: transform .15s; }
-  .seeking:hover { border-color: var(--hot); box-shadow: var(--shadow); }
-  .seeking:hover .arr { transform: translateX(3px); }
-  .eyebrow { display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; }
-  .eyebrow a { color: inherit; border-bottom: 1px solid var(--line-2); }
-  .eyebrow a:hover { color: var(--ink); border-color: var(--ink); }
+  .seeking strong { font-size: 17px; font-weight: 600; line-height: 1.3; }
+  .seeking .tags { font-size: 14.5px; line-height: 1.4; opacity: .92; }
+  .seeking .tag { white-space: nowrap; }
   h1 {
-    margin-top: 18px;
     font-size: clamp(48px, 7.2vw, 84px);
     line-height: .98;
     letter-spacing: -.03em;
@@ -91,12 +74,7 @@ const href = (p: string) => `${base}${p}`.replace(/\/{2,}/g, "/");
   .intro { margin-top: 16px; max-width: 62ch; font-size: 16px; color: var(--ink-2); text-wrap: pretty; }
   .intro :global(strong) { color: var(--ink); }
 
-  .interests { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
-  .interests ul { display: flex; flex-wrap: wrap; gap: 6px; }
-  .interests li {
-    padding: 5px 11px; border-radius: 999px;
-    border: 1px solid var(--line-2); font-size: 14px; color: var(--ink);
-  }
+  .interests { margin-top: 14px; max-width: 62ch; font-size: 16px; color: var(--ink-2); }
 
   .actions { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .profiles { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-left: 10px; }
@@ -109,6 +87,5 @@ const href = (p: string) => `${base}${p}`.replace(/\/{2,}/g, "/");
   @media (max-width: 760px) {
     .hero { grid-template-columns: minmax(0, 1fr); padding-top: 28px; gap: 36px; }
     .profiles { margin-left: 0; width: 100%; margin-top: 6px; }
-    .loc { display: none; }
   }
 </style>

@@ -40,7 +40,7 @@ export const publications: Publication[] = [
     year: "2026",
     note: "#1 Hugging Face Daily Paper",
     abstract:
-      "Diffusion models pay for resolution twice: denoising at scale, then post-hoc super-resolution that adds artifacts after decoding. LUA upscales the latent before the single VAE decode instead: a drop-in module with no change to the base model and no extra diffusion stage, transferable across SDXL, SD3 and FLUX. On FLUX at 2048², generation drops from 103.6 s to 37.0 s on one RTX 6000 Ada.",
+      "Sampling a diffusion model above its training resolution is slow, and super-resolution after decoding adds artifacts and latency. LUA is a small module that upscales the generator's latent before the VAE decode, in one feed-forward pass, with no changes to the base model and no extra diffusion stage. It works with the latents of SDXL, SD3 and FLUX. On FLUX at 2048², generation takes 37.0 s instead of 103.6 s on one RTX 6000 Ada.",
     image: "pubs/lua.jpg",
     featured: true,
     repo: "vaskers5/LUA",

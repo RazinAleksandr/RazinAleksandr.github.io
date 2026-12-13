@@ -21,7 +21,7 @@ export type Work = {
   /** one or two sentences: what it is */
   summary: string;
   /** what I did, with the verb that is true: led, built, engineered; empty when `where` says it */
-  role: string;
+  role?: string;
   /** short facts set in mono: venue, scale, speed */
   facts?: string[];
   links: { label: string; href: string }[];
@@ -40,13 +40,11 @@ export type Work = {
 export const featured: Work[] = [
   {
     kind: "Open source",
-    when: "2026 — now",
+    when: "2026–now",
     where: "Solo project",
     title: "Real: Agent Spaces",
     summary:
-      "A Mac app for people who run many Claude Code and Codex sessions at once. Work is sorted into Spaces, a live map shows which agent is working and which one needs you, and an iPhone app answers from anywhere, end-to-end encrypted.",
-    role: "Designed and built all of it: a Node server, a React UI and a Swift shell.",
-    facts: ["MIT", "macOS + iOS", "signed and notarized"],
+      "A Mac app for running many Claude Code and Codex sessions at once. Sessions are grouped into Spaces, a map shows which agent is working and which one is waiting for you, and the iPhone app lets you reply from anywhere.",
     links: [
       { label: "real-agents.dev", href: "https://real-agents.dev/" },
       { label: "GitHub", href: "https://github.com/RazinAleksandr/real-app" },
@@ -59,17 +57,16 @@ export const featured: Work[] = [
   },
   {
     kind: "Industry",
-    when: "2025 — 2026",
+    when: "2025–2026",
     where: "Senior ML Engineer at TradingView",
     title: "TradingView AI Copilot",
     summary:
-      "An assistant in the side panel of the chart that sees what you see and acts on it: switches symbols, adds indicators, draws levels, sets alerts and writes Pine Script, with every number grounded in TradingView data.",
-    role: "Engineered the agent harness and the full offline and online evaluation, across thousands of tools and hundreds of agents. Also built multimodal search over text, charts and video, and cut LLM costs by about 20% a month.",
-    facts: ["2M+ monthly users", "thousands of tools", "hundreds of agents"],
+      "An AI assistant in the TradingView chart panel, used by 2M+ people a month. It reads the chart you have open and can switch symbols, add indicators, draw levels, set alerts and write Pine Script.",
+    role: "Engineered the agent harness and the full offline and online evaluation, for thousands of tools and hundreds of agents.",
     links: [{ label: "Launch post", href: "https://www.tradingview.com/blog/en/ai-copilot-now-on-tradingview-61231/" }],
     figure: "copilot",
     alt: "Illustration of a price chart with a support level drawn on it and a copilot panel listing the actions it took",
-    note: "A TradingView product built by a team. The figure is an illustration, not a screenshot.",
+    note: "Illustration, not a product screenshot.",
   },
 ];
 
@@ -77,30 +74,21 @@ export const more: Work[] = [
   {
     kind: "Founder",
     when: "2025",
-    where: "Founder, lead ML engineer",
-    title: "Retail video analytics startup",
+    where: "Lead ML engineer",
+    title: "Computer vision startup",
     summary:
-      "Detection, segmentation and tracking for 3 of the top 5 national retailers, saving them €20K+ a month.",
-    role: "Founded it, hired a team of five engineers, raised about €100K. Acquired in 2025.",
+      "Post-trained text-to-image and image-to-image models for ad generation, with better identity preservation and about 15% higher client ad CTR. Shipped detection, segmentation and tracking to 3 of the top 5 national retailers, saving them €20K+ a month.",
+    role: "Founded the company, hired five engineers and raised about €100K. Acquired by a large IT company in 2025.",
     links: [],
   },
   {
     kind: "Industry",
-    when: "2023 — 2025",
+    when: "2023–2025",
     where: "Huawei Research Institute",
     title: "Night-HDR video on the Mate 70",
     summary:
-      "Enhancement, super-resolution and joint denoising and demosaicing for night video, quantized to run on the phone.",
-    role: "Led quantized post-training; the refined strategy cut ghosting and flicker and shipped to production weekly.",
+      "Led quantized post-training of the night-HDR video restoration network on the Mate 70, which does enhancement, super-resolution and joint denoising and demosaicing on the phone.",
+    role: "The new training strategy reduced ghosting and flicker and went to production in the weekly releases.",
     links: [],
-  },
-  {
-    kind: "Competition",
-    when: "2023",
-    where: "Kaggle",
-    title: "OTTO recommender system",
-    summary: "Session-based recommendation over a billion e-commerce events: the next clicks, carts and orders.",
-    role: "Bronze medal, top 10% of 2,574 teams.",
-    links: [{ label: "Kaggle", href: "https://www.kaggle.com/alexandrrazin/competitions" }],
   },
 ];

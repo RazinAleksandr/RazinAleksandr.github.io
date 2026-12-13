@@ -20,9 +20,7 @@ const src = (p: string) => `${base}${p}`.replace(/\/{2,}/g, "/");
 
 <section class="section" id="projects" aria-labelledby="projects-h">
   <div class="section-head">
-    <span class="num">02</span>
     <h2 id="projects-h">Projects</h2>
-    <span class="aside">industry · open source · newest first</span>
   </div>
 
   <ol class="featured">
@@ -42,7 +40,7 @@ const src = (p: string) => `${base}${p}`.replace(/\/{2,}/g, "/");
             {count(w) > 0 && <span class="stars mono" title="GitHub stars"><Icon name="star" size={12} /> {count(w)}</span>}
           </h3>
           <p class="summary">{w.summary}</p>
-          {w.role && <p class="role"><span class="mono">My part</span> {w.role}</p>}
+          {w.role && <p class="role"><strong>My part.</strong> {w.role}</p>}
           {w.facts && (
             <ul class="facts mono">
               {w.facts.map((f) => <li>{f}</li>)}
@@ -63,7 +61,7 @@ const src = (p: string) => `${base}${p}`.replace(/\/{2,}/g, "/");
     ))}
   </ol>
 
-  <h3 class="more-h label">Also</h3>
+  <h3 class="more-h label">More</h3>
   <ul class="more">
     {more.map((w) => (
       <li>
@@ -104,12 +102,7 @@ const src = (p: string) => `${base}${p}`.replace(/\/{2,}/g, "/");
   .item:hover .fig img, .item:hover .fig :global(.copilot) { transform: translateY(-2px); }
 
   .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
-  .kind { color: var(--ink); display: inline-flex; align-items: center; gap: 7px; }
-  .kind::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--muted); }
-  .kind.research::before { background: var(--accent); }
-  .kind.industry::before { background: var(--ink); }
-  .kind.open-source::before { background: var(--good); }
-  .kind.founder::before { background: var(--hot); }
+  .kind { color: var(--ink); }
   .where { text-transform: none; letter-spacing: 0; font-family: var(--sans); font-size: 13px; color: var(--muted); }
 
   h3 { margin-top: 12px; font-size: clamp(25px, 2.6vw, 31px); display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
@@ -119,7 +112,7 @@ const src = (p: string) => `${base}${p}`.replace(/\/{2,}/g, "/");
 
   .summary { margin-top: 12px; color: var(--ink-2); font-size: 16px; text-wrap: pretty; }
   .role { margin-top: 12px; font-size: 15px; color: var(--ink-2); padding-left: 12px; border-left: 2px solid var(--line-2); text-wrap: pretty; }
-  .role .mono { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 2px; }
+  .role strong { color: var(--ink); font-weight: 600; }
 
   .facts { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px; }
   .facts li { padding: 4px 9px; border-radius: 6px; background: var(--bg-2); color: var(--ink); font-size: 12px; }
@@ -138,7 +131,7 @@ const src = (p: string) => `${base}${p}`.replace(/\/{2,}/g, "/");
   .note { margin-top: 12px; font-size: 13px; color: var(--muted); }
 
   .more-h { margin-top: 64px; padding-bottom: 12px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 11.5px; line-height: 1.6; letter-spacing: .07em; }
-  .more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 36px; }
+  .more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
   .more li { padding: 20px 0 22px; border-bottom: 1px solid var(--line); }
   h4 { margin-top: 8px; font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.2; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
   h4 a { color: var(--ink); }
@@ -151,8 +144,6 @@ const src = (p: string) => `${base}${p}`.replace(/\/{2,}/g, "/");
     .featured { gap: 48px; }
     .more { grid-template-columns: minmax(0, 1fr); }
   }
-  @media (min-width: 861px) and (max-width: 1080px) {
-    .more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
+
 </style>
 

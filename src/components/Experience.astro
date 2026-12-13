@@ -10,7 +10,6 @@ const groups: [string, Stop[]][] = [["Experience", experience], ["Education", ed
 
 <section class="section" id="experience" aria-labelledby="experience-h">
   <div class="section-head">
-    <span class="num">03</span>
     <h2 id="experience-h">Experience</h2>
     <span class="aside"><a href={cv}>Full CV · updated {profile.cv.updated}</a></span>
   </div>
@@ -19,9 +18,9 @@ const groups: [string, Stop[]][] = [["Experience", experience], ["Education", ed
     <div class="group">
       <h3 class="label">{name}</h3>
       <ol class="rows">
-        {list.map((s, i) => (
+        {list.map((s) => (
           <li>
-            <span class="when mono">{s.when === "2026 — now" && i === 0 && <span class="live" aria-hidden="true"></span>}{s.when}</span>
+            <span class="when mono">{s.when}</span>
             <span class="what">
               <span class="org">
                 {typeof s.org === "string"
