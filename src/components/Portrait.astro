@@ -15,6 +15,10 @@
  * t=0 → t=1000 → t=0 — photograph, forward, noise, the way back — about eight
  * seconds a loop. It pauses off-screen and in a hidden tab, and with reduced
  * motion the photograph is simply there.
+ *
+ * It is also the door to the world model: on `portrait:noise` it runs
+ * straight to t=1000 and holds there — the world is sampled from that noise —
+ * and on `portrait:resume` it samples the photograph back.
  */
 interface Props { src: string; alt: string }
 const { src, alt } = Astro.props;
@@ -31,7 +35,7 @@ const { src, alt } = Astro.props;
     position: relative;
     aspect-ratio: 1;
     overflow: hidden;
-    background: var(--bg-1);
+    background: var(--bg-2);
   }
   .portrait img, .portrait canvas {
     position: absolute; inset: 0;
@@ -39,19 +43,15 @@ const { src, alt } = Astro.props;
     object-fit: cover;
   }
   .portrait canvas { opacity: 0; }
-
   /* the timestep, as a sampler would log it */
   .step {
-    position: absolute; left: 10px; bottom: 9px;
-    padding: 2px 7px; border-radius: 5px;
-    font-size: 10.5px; letter-spacing: .04em;
-    color: #fff; background: rgba(18, 10, 28, .68);
-    backdrop-filter: blur(3px);
+    position: absolute; left: 12px; top: 12px;
+    padding: 3px 8px; border-radius: 5px;
+    font-size: 11px; letter-spacing: .02em;
+    color: #fff; background: rgba(14, 14, 15, .72);
     opacity: 0; transition: opacity .35s;
     pointer-events: none;
   }
-  /* the thumbnail on narrow screens has no room for a readout */
-  @media (max-width: 880px) { .step { display: none; } }
 </style>
 
 <script>
@@ -63,25 +63,17 @@ const { src, alt } = Astro.props;
 
   if (box && img && cv && tag && !reduced) {
     const ctx = cv.getContext("2d", { alpha: false })!;
-
     // the sampler's own resolution — a latent grid, not the photograph's
     const MAX = 400;
     const STEPS = 1000;          // timesteps the counter walks, as in DDPM
     const REGRAIN = 45;          // ms between fresh noise draws (~22 fps)
-
     // timeline, ms: the photograph, the forward pass, pure noise, the way back
     const PHOTO = 1500, FWD = 1800, NOISE = 600, REV = 3200;
     const LOOP = PHOTO + FWD + NOISE + REV;
-    // on arrival the photograph holds this much longer than it does in the loop:
-    // long enough to be seen as a photograph, short enough not to feel stalled
+    // on arrival the photograph holds this much longer than it does in the loop
     const LEAD = 500;
 
-    /**
-     * How fast the walk moves along the schedule. Not a straight line and not
-     * a smoothstep: this one is quick at the two ends and lingers in the
-     * middle, which is where the face still reads through the grain — the part
-     * worth looking at.
-     */
+    /** quick at the two ends, lingering in the middle where the face still reads */
     const A = 0.75;
     const ramp = (v: number) => {
       v = v < 0 ? 0 : v > 1 ? 1 : v;
@@ -95,11 +87,9 @@ const { src, alt } = Astro.props;
     const F0 = f(0);
     const abar = (s: number) => Math.max(0, f(s) / F0);
 
-    // xorshift32 + a Gaussian table: a million draws a frame, none of them
-    // Math.random
+    // xorshift32 + a Gaussian table: a million draws a frame, none of them Math.random
     const LUT = new Float32Array(8192);
     for (let i = 0; i < LUT.length; i++) {
-      // Box–Muller, once, at build-up
       const u = (i + 1) / (LUT.length + 1);
       const v = ((i * 2654435761) % LUT.length) / LUT.length;
       LUT[i] = Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
@@ -112,9 +102,9 @@ const { src, alt } = Astro.props;
       return seed;
     };
 
-    let side = 0;                       // working resolution, px
-    let x0: Uint8ClampedArray | null = null;   // the photograph at that size
-    let out: ImageData | null = null;          // the frame being written
+    let side = 0;
+    let x0: Uint8ClampedArray | null = null;
+    let out: ImageData | null = null;
     let ready = false;
 
     /** (re)build the working buffers and cover-crop the photograph into them */
@@ -123,17 +113,14 @@ const { src, alt } = Astro.props;
       if (!css || !img!.complete || !img!.naturalWidth) return false;
       const n = Math.max(64, Math.min(MAX, Math.round(css * Math.min(devicePixelRatio || 1, 2))));
       if (n === side && ready) return true;
-
       side = n;
       cv!.width = n; cv!.height = n;
-
       const src = document.createElement("canvas");
       src.width = n; src.height = n;
       const sctx = src.getContext("2d", { willReadFrequently: true })!;
       const iw = img!.naturalWidth, ih = img!.naturalHeight;
-      const k = Math.max(n / iw, n / ih);           // cover
+      const k = Math.max(n / iw, n / ih);
       sctx.drawImage(img!, (n - iw * k) / 2, (n - ih * k) / 2, iw * k, ih * k);
-
       x0 = sctx.getImageData(0, 0, n, n).data;
       out = ctx.createImageData(n, n);
       const p = out.data;
@@ -142,11 +129,6 @@ const { src, alt } = Astro.props;
       return true;
     }
 
-    /**
-     * One draw of x_t. Pixels are taken to [-1, 1], mixed with fresh noise at
-     * the schedule's weights, and written back — the grain lands on the image,
-     * not over it.
-     */
     function draw(ab: number) {
       const a = Math.sqrt(ab), b = Math.sqrt(1 - ab) * 127.5;
       const src = x0!, dst = out!.data;
@@ -159,54 +141,76 @@ const { src, alt } = Astro.props;
     }
 
     let raf = 0, t0 = 0, running = false, lastDraw = -1, lastT = -1;
+    let s = 0;
+    /** a run the world model asked for, instead of the loop */
+    let forced: { from: number; to: number; at: number; dur: number } | null = null;
+    let holding = false;   // at t=1000 while the world is open
 
     function frame(now: number) {
       if (!running) return;
       if (!build()) { raf = requestAnimationFrame(frame); return; }
-      if (!t0) t0 = now;                       // first frame with the photo ready
-      const e = now - t0;
-      const t = e < LEAD ? 0 : (e - LEAD) % LOOP;
+      if (!t0) t0 = now;
 
-      // s: how far along the road to pure noise this instant is
-      let s: number;
-      if (t < PHOTO) s = 0;
-      else if (t < PHOTO + FWD) s = ramp((t - PHOTO) / FWD);
-      else if (t < PHOTO + FWD + NOISE) s = 1;
-      else s = 1 - ramp((t - PHOTO - FWD - NOISE) / REV);
+      if (forced) {
+        const k = Math.min(1, (now - forced.at) / forced.dur);
+        s = forced.to > forced.from
+          ? forced.from + (1 - forced.from) * k * k   // into the noise, gathering speed
+          : forced.from * (1 - ramp(k));              // and back out at the loop's pace
+        if (k >= 1) {
+          if (forced.to === 1) { holding = true; }
+          else { holding = false; t0 = now - LEAD; } // back to the loop, photograph first
+          forced = null;
+        }
+      } else if (holding) {
+        s = 1;
+      } else {
+        const e = now - t0;
+        const t = e < LEAD ? 0 : (e - LEAD) % LOOP;
+        if (t < PHOTO) s = 0;
+        else if (t < PHOTO + FWD) s = ramp((t - PHOTO) / FWD);
+        else if (t < PHOTO + FWD + NOISE) s = 1;
+        else s = 1 - ramp((t - PHOTO - FWD - NOISE) / REV);
+      }
 
       if (s <= 0) {
-        // the photograph itself, at its own resolution — nothing to compute
         cv!.style.opacity = "0";
         tag!.style.opacity = "0";
       } else {
         if (now - lastDraw > REGRAIN) { draw(abar(s)); lastDraw = now; }
-        // the last sliver hands off to the full-resolution <img> underneath
         cv!.style.opacity = s < 0.06 ? (s / 0.06).toFixed(3) : "1";
         tag!.style.opacity = "1";
         const step = Math.round(s * STEPS);
         if (step !== lastT) { tag!.textContent = `t = ${String(step).padStart(4, "0")}`; lastT = step; }
       }
-
       raf = requestAnimationFrame(frame);
     }
 
     function start() {
       if (running || document.hidden) return;
       running = true;
-      t0 = 0;
+      if (!forced && !holding) t0 = 0;
       lastDraw = -1;
       raf = requestAnimationFrame(frame);
     }
     function stop() {
       running = false;
       cancelAnimationFrame(raf);
-      cv!.style.opacity = "0";
-      tag!.style.opacity = "0";
+      if (!holding) { cv!.style.opacity = "0"; tag!.style.opacity = "0"; }
     }
 
     const io = new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()), { threshold: 0.2 });
     io.observe(box);
     document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
     if (!img.complete) img.addEventListener("load", () => { ready = false; });
+
+    addEventListener("portrait:noise", () => {
+      forced = { from: s, to: 1, at: performance.now(), dur: 380 };
+      start();
+    });
+    addEventListener("portrait:resume", () => {
+      forced = { from: 1, to: 0, at: performance.now(), dur: 1600 };
+      holding = false;
+      start();
+    });
   }
 </script>

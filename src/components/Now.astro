@@ -1,0 +1,40 @@
+---
+/** What I'm doing now: the part of the page that should change every month. */
+import { profile } from "../data/profile";
+import { inlineMd } from "../lib/inline";
+const { now } = profile;
+---
+
+<section class="now" aria-labelledby="now-h">
+  <h2 id="now-h" class="label"><span class="live" aria-hidden="true"></span> Now <span class="when">· {now.updated}</span></h2>
+  <ul>
+    {now.items.map((it) => (
+      <li>
+        <span class="verb mono">{it.verb}</span>
+        <span class="body" set:html={inlineMd(it.body)} />
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .now {
+    margin-top: 40px;
+    display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 16px 24px;
+    padding: 22px 24px; border-radius: var(--radius);
+    background: var(--bg-2);
+  }
+  h2 { display: flex; align-items: center; gap: 10px; font-family: var(--mono); line-height: 1.6; align-self: start; margin-top: 2px; }
+  .when { color: var(--muted); font-weight: 400; letter-spacing: .02em; text-transform: none; }
+  ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 28px; }
+  li { display: grid; gap: 4px; align-content: start; }
+  .verb { color: var(--muted); font-size: 12px; }
+  .body { font-size: 15px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+  .body :global(a) { color: var(--ink); border-bottom: 1px solid var(--line-2); }
+  .body :global(a:hover) { border-color: var(--ink); }
+  @media (max-width: 900px) {
+    .now { grid-template-columns: minmax(0, 1fr); }
+    ul { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    li { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; }
+  }
+</style>

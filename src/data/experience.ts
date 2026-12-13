@@ -1,0 +1,84 @@
+/**
+ * Experience and education, newest first, as the CV has them. One line each:
+ * the page says where and as what; the CV says the rest.
+ */
+export type Stop = {
+  when: string;
+  org: string;
+  href?: string;
+  role: string;
+  line?: string;
+};
+
+export const experience: Stop[] = [
+  {
+    when: "2026 — now",
+    org: "INSAIT",
+    href: "https://insait.ai/",
+    role: "Research Scientist",
+    line: "Visual agents and generative world models for embodied AI, with Jinjin Gu and Marc Pollefeys.",
+  },
+  {
+    when: "2025 — 2026",
+    org: "Independent researcher",
+    role: "First & corresponding author",
+    line: "LUA, latent upscaling for diffusion models. ECCV 2026, #1 Hugging Face Daily Paper.",
+  },
+  {
+    when: "2025 — 2026",
+    org: "TradingView",
+    href: "https://www.tradingview.com/",
+    role: "Senior ML Engineer",
+    line: "Agent harness and evaluation for AI Copilot (2M+ monthly users); multimodal search; ~20% lower LLM costs.",
+  },
+  {
+    when: "2025",
+    org: "Startup, acquired",
+    role: "Founder, Lead ML Engineer",
+    line: "Retail video analytics for 3 of the top 5 national retailers; text-to-image ad generation (+15% CTR).",
+  },
+  {
+    when: "2023 — 2025",
+    org: "Huawei Research Institute",
+    href: "https://www.huawei.com/",
+    role: "Research Scientist",
+    line: "Video restoration and diffusion training; led quantized post-training of Mate 70 night-HDR video. Intern from May 2023.",
+  },
+  {
+    when: "2022 — 2023",
+    org: "ITMO University",
+    href: "https://www.topuniversities.com/universities/itmo-university",
+    role: "Deep Learning Engineer",
+    line: "Detection and segmentation pipelines; distilled models with 20% fewer FLOPs at the same accuracy.",
+  },
+  {
+    when: "2021",
+    org: "Mining University",
+    href: "https://www.topuniversities.com/universities/saint-petersburg-mining-university",
+    role: "Research Intern",
+    line: "On-device detection and segmentation for pipeline-inspection robots.",
+  },
+];
+
+export const education: Stop[] = [
+  {
+    when: "2026 — now",
+    org: "INSAIT, Sofia University · ETH Zürich",
+    role: "PhD Computer Science, ELLIS PhD Programme",
+    line: "Advisors: Jinjin Gu (INSAIT), Marc Pollefeys (ETH Zürich).",
+  },
+  {
+    when: "2022 — 2024",
+    org: "ITMO University",
+    href: "https://www.topuniversities.com/universities/itmo-university",
+    role: "M.Sc. Machine Learning, with honours",
+    line: "Thesis: image super-resolution through depth estimation.",
+  },
+  {
+    when: "2018 — 2022",
+    org: "Mining University",
+    href: "https://www.topuniversities.com/universities/saint-petersburg-mining-university",
+    role: "B.Sc. Engineering",
+    line: "Thesis: real-time obstacle detection with LiDAR for robotic exploration.",
+  },
+];

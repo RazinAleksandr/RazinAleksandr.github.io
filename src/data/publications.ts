@@ -9,7 +9,8 @@
 
 export type Publication = {
   title: string;
-  authors: { name: string; me?: boolean }[];
+  /** `mark`: "*" equal contribution, "†" corresponding author, as the paper has them */
+  authors: { name: string; me?: boolean; mark?: string }[];
   venue: string;
   year: string;
   /** Short note after the venue, e.g. an award. Every entry has `bibtex`. */
@@ -24,15 +25,15 @@ export const publications: Publication[] = [
   {
     title: "LUA: Latent Upscaling Adapter for Diffusion-Based Image Synthesis",
     authors: [
-      { name: "Aleksandr Razin", me: true },
-      { name: "Danil Kazantsev" },
+      { name: "Aleksandr Razin", me: true, mark: "*†" },
+      { name: "Danil Kazantsev", mark: "*" },
       { name: "Ilya Makarov" },
     ],
     venue: "ECCV",
     year: "2026",
     note: "#1 Hugging Face Daily Paper",
     abstract:
-      "Diffusion models pay for resolution twice: denoising at scale, then post-hoc super-resolution that adds artifacts after decoding. LUA upscales the latent before the single VAE decode instead — a drop-in module with no change to the base model and no extra diffusion stage. 2× faster at 2K and over 20× at 4K, transferable across SDXL, SD3 and FLUX.",
+      "Diffusion models pay for resolution twice: denoising at scale, then post-hoc super-resolution that adds artifacts after decoding. LUA upscales the latent before the single VAE decode instead: a drop-in module with no change to the base model and no extra diffusion stage, transferable across SDXL, SD3 and FLUX. On FLUX at 2048², generation drops from 103.6 s to 37.0 s on one RTX 6000 Ada.",
     image: "pubs/lua.jpg",
     links: [
       { label: "arXiv", href: "https://arxiv.org/abs/2511.10629" },

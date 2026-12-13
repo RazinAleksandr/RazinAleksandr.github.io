@@ -1,0 +1,115 @@
+---
+/**
+ * An illustration of what AI Copilot does, drawn rather than screenshotted:
+ * the product is TradingView's, and a drawing can say what it does without
+ * showing anything that isn't public. The actions in the panel are the ones
+ * the launch post lists. Candles come from a seeded walk, so the figure is
+ * the same on every build.
+ */
+const W = 640, H = 400;
+const CX0 = 18, CX1 = 404, CY0 = 40, CY1 = 352;
+
+// a seeded walk that comes back to a floor three times: the support the
+// copilot draws
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+const N = 34, FLOOR = 100;
+const touches = new Set([7, 18, 28]);
+const candles: { o: number; c: number; h: number; l: number }[] = [];
+let p = 112;
+for (let i = 0; i < N; i++) {
+  const pull = touches.has(i) ? FLOOR + 1.2 - p : (touches.has(i - 1) ? 4 : 0);
+  const drift = (rnd() - 0.48) * 5 + pull * 0.85 + (i > 28 ? 1.6 : 0);
+  const o = p, c = Math.max(FLOOR + 0.6, p + drift);
+  const h = Math.max(o, c) + rnd() * 2.6 + 0.4;
+  const l = touches.has(i) ? FLOOR - 0.3 : Math.max(FLOOR + 0.4, Math.min(o, c) - rnd() * 2.6 - 0.4);
+  candles.push({ o, c, h, l });
+  p = c;
+}
+const hi = Math.max(...candles.map((k) => k.h)) + 3, lo = FLOOR - 6;
+const y = (v: number) => CY1 - ((v - lo) / (hi - lo)) * (CY1 - CY0);
+const step = (CX1 - CX0) / N;
+const x = (i: number) => CX0 + step * (i + 0.5);
+// an EMA over the closes, for the indicator the copilot added
+let ema = candles[0].c;
+const emaPts = candles.map((k, i) => { ema = ema + (k.c - ema) * (2 / (8 + 1)); return `${x(i).toFixed(1)},${y(ema).toFixed(1)}`; }).join(" ");
+const support = y(FLOOR);
+const gridY = [0.2, 0.4, 0.6, 0.8].map((t) => CY0 + t * (CY1 - CY0));
+
+const steps = ["Switched to the 4H chart", "Added EMA 8", "Drew support at 4,312", "Alert: close below 4,312"];
+---
+
+<svg class="copilot" viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="copilot-t">
+  <title id="copilot-t">Illustration: a price chart with a support line the copilot drew, and the copilot panel listing what it did</title>
+  <rect class="bg" x="0" y="0" width={W} height={H} />
+  <!-- toolbar -->
+  <rect class="bar" x="0" y="0" width="412" height="28" />
+  <text class="t mono" x="16" y="18">SPX · 4H</text>
+  <text class="t dim mono" x="88" y="18">O 4,331  H 4,347  L 4,312  C 4,339</text>
+  <!-- the chart -->
+  {gridY.map((gy) => <line class="grid" x1={CX0} x2={CX1} y1={gy} y2={gy} />)}
+  {candles.map((k, i) => {
+    const up = k.c >= k.o;
+    const top = y(Math.max(k.o, k.c)), bot = y(Math.min(k.o, k.c));
+    return (
+      <g class={up ? "up" : "down"}>
+        <line class="wick" x1={x(i)} x2={x(i)} y1={y(k.h)} y2={y(k.l)} />
+        <rect class="body" x={x(i) - step * 0.32} y={top} width={step * 0.64} height={Math.max(1.2, bot - top)} />
+      </g>
+    );
+  })}
+  <polyline class="ema" points={emaPts} />
+  <line class="level" x1={CX0} x2={CX1 + 6} y1={support} y2={support} />
+  {[...touches].map((i) => <circle class="touch" cx={x(i)} cy={support} r="5" />)}
+  <rect class="tag" x={CX1 - 92} y={support - 26} width="88" height="18" rx="4" />
+  <text class="tag-t mono" x={CX1 - 85} y={support - 13.5}>Support 4,312</text>
+  <!-- the panel -->
+  <rect class="panel" x="412" y="0" width="228" height={H} />
+  <line class="sep" x1="412" x2="412" y1="0" y2={H} />
+  <circle class="dot" cx="430" cy="22" r="4" />
+  <text class="t strong" x="442" y="26">AI Copilot</text>
+  <rect class="ask" x="428" y="46" width="196" height="54" rx="10" />
+  <text class="ask-t" x="440" y="68">Mark support on the 4H and</text>
+  <text class="ask-t" x="440" y="86">alert me if it breaks.</text>
+  {steps.map((s, i) => (
+    <g transform={`translate(428 ${124 + i * 30})`}>
+      <rect class="step" x="0" y="0" width="196" height="24" rx="6" />
+      <path class="check" d="M9 12.5l3.2 3.2L18 9" />
+      <text class="step-t" x="26" y="16">{s}</text>
+    </g>
+  ))}
+  <text class="say" x="428" y="268">Support at 4,312 has held three</text>
+  <text class="say" x="428" y="286">times this month; the EMA is</text>
+  <text class="say" x="428" y="304">turning up. The alert is set.</text>
+  <rect class="input" x="428" y="352" width="196" height="32" rx="8" />
+  <text class="t dim" x="442" y="372">Ask about this chart…</text>
+</svg>
+
+<style>
+  .copilot { display: block; width: 100%; height: 100%; font-family: var(--sans); }
+  .bg { fill: var(--paper); }
+  .bar { fill: var(--bg-2); }
+  .panel { fill: var(--bg); }
+  .sep { stroke: var(--line-2); }
+  .grid { stroke: var(--line); stroke-dasharray: 2 4; }
+  .t { font-size: 11px; fill: var(--ink-2); }
+  .t.mono, .tag-t { font-family: var(--mono); }
+  .t.dim { fill: var(--muted); }
+  .t.strong { font-weight: 600; fill: var(--ink); font-size: 13px; }
+  .up .body, .up .wick { fill: #2aa182; stroke: #2aa182; }
+  .down .body, .down .wick { fill: #e0584f; stroke: #e0584f; }
+  .wick { stroke-width: 1.2; }
+  .ema { fill: none; stroke: var(--accent); stroke-width: 1.6; opacity: .9; }
+  .level { stroke: var(--hot); stroke-width: 1.6; stroke-dasharray: 6 4; }
+  .touch { fill: none; stroke: var(--hot); stroke-width: 1.4; }
+  .tag { fill: var(--hot); }
+  .tag-t { font-size: 10px; fill: #fff; font-weight: 500; }
+  .dot { fill: var(--hot); }
+  .ask { fill: var(--ink); }
+  .ask-t { font-size: 12px; fill: var(--bg); }
+  .step { fill: var(--paper); stroke: var(--line-2); }
+  .check { fill: none; stroke: var(--good); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .step-t { font-size: 11.5px; fill: var(--ink-2); }
+  .say { font-size: 12px; fill: var(--ink); }
+  .input { fill: var(--paper); stroke: var(--line-2); }
+</style>

@@ -1,26 +1,59 @@
 ---
+/** News beside honours: two dated lists on the same rhythm. */
 import { news } from "../data/news";
+import { awards } from "../data/awards";
 import { inlineMd } from "../lib/inline";
 ---
 
-<section class="section" id="news">
-  <h2>News</h2>
-  <ul class="news">
-    {news.map((n) => (
-      <li>
-        <span class="mono date">{n.date}</span>
-        <span class="body" set:html={inlineMd(n.body)} />
-      </li>
-    ))}
-  </ul>
+<section class="section" id="news" aria-labelledby="news-h">
+  <div class="section-head">
+    <span class="num">04</span>
+    <h2 id="news-h">News &amp; honours</h2>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h3 class="label">News</h3>
+      <ul class="list">
+        {news.map((n) => (
+          <li>
+            <span class="date mono">{n.date}</span>
+            <span class="body" set:html={inlineMd(n.body)} />
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div id="awards">
+      <h3 class="label">Honours</h3>
+      <ul class="list">
+        {awards.map((a) => (
+          <li>
+            <span class="date mono">{a.year}</span>
+            <span class="body">
+              {a.href
+                ? <a href={a.href} target="_blank" rel="noopener"><strong>{a.title}</strong></a>
+                : <strong>{a.title}</strong>}
+              <span class="detail">{a.detail}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
 </section>
 
 <style>
-  .news { display: grid; gap: 10px; }
-  .news li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 16px; align-items: baseline; }
-  .date { color: var(--accent); }
-  .body { font-size: 17px; color: var(--ink-2); }
-  .body :global(strong) { color: var(--ink); }
-  /* emphasis inside a link belongs to the link, not to the running text */
+  .cols { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; }
+  h3 { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .list li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 14px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .date { color: var(--muted); }
+  .body { font-size: 15.5px; color: var(--ink-2); text-wrap: pretty; }
+  .body :global(strong) { color: var(--ink); font-weight: 600; }
+  .body :global(a) { color: var(--ink); border-bottom: 1px solid var(--line-2); }
   .body :global(a strong) { color: inherit; }
+  .body :global(a:hover) { color: var(--accent); border-color: var(--accent); }
+  .detail { display: block; color: var(--muted); font-size: 14.5px; }
+  @media (max-width: 860px) {
+    .cols { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  }
 </style>
