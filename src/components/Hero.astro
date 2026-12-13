@@ -1,8 +1,8 @@
 ---
 /**
- * Above the fold: who, what, where, the four facts worth remembering, and the
- * ways to reach me. Fig. 1 is the portrait, and it is playable — but the page
- * says everything without it.
+ * Above the fold: who and where, the summary as the CV has it, the research
+ * interests, the ways to reach me — and Fig. 1 beside it. The strip of where
+ * I've worked runs underneath (Logos.astro).
  */
 import { profile } from "../data/profile";
 import { inlineMd } from "../lib/inline";
@@ -11,15 +11,19 @@ import Icon from "./Icon.astro";
 
 const base = import.meta.env.BASE_URL;
 const href = (p: string) => `${base}${p}`.replace(/\/{2,}/g, "/");
-const ext = (u: string) => /^https?:/.test(u);
 ---
 
 <section class="hero" aria-label="About">
   <div class="text">
-    <p class="eyebrow label"><span class="live" aria-hidden="true"></span> <span>{profile.role} · <a href={profile.orgHref} target="_blank" rel="noopener">{profile.org}</a></span><span class="loc">· {profile.location}</span></p>
+    <p class="eyebrow label"><span class="live" aria-hidden="true"></span> <span>{profile.role} · <a href={profile.orgHref} target="_blank" rel="noopener">{profile.org}</a> · ELLIS PhD</span><span class="loc">· {profile.location}</span></p>
     <h1>{profile.name}</h1>
-    <p class="thesis">{profile.thesis}</p>
+    <p class="lede" set:html={inlineMd(profile.lede)} />
     <p class="intro" set:html={inlineMd(profile.intro)} />
+
+    <div class="interests">
+      <span class="label">Research interests</span>
+      <ul>{profile.interests.map((i) => <li>{i}</li>)}</ul>
+    </div>
 
     <div class="actions">
       <a class="btn solid" href={`mailto:${profile.email}`}><Icon name="mail" size={16} /> Email me</a>
@@ -34,43 +38,20 @@ const ext = (u: string) => /^https?:/.test(u);
     </div>
   </div>
 
-  <figure class="fig">
-    <div class="frame shot">
-      <Portrait src={href("portrait-900.jpg")} alt={`Portrait of ${profile.name}`} />
-      <button class="play" type="button" data-world-open aria-label="Play: walk through a toy world model of my timeline">
-        <span class="tri" aria-hidden="true"></span>
-        <span>Play</span>
-        <kbd class="mono">P</kbd>
-      </button>
-    </div>
-    <figcaption>
-      <span class="mono fig-n">Fig. 1</span>
-      Me, sampled from noise, <span class="mono">t = 1000 → 0</span>.
-      <span class="js-only">Press play to walk through my timeline as a toy world model.</span>
-    </figcaption>
-  </figure>
-
-  <dl class="ledger">
-    {profile.ledger.map((l) => (
-      <div>
-        <a href={l.href} target={ext(l.href) ? "_blank" : undefined} rel={ext(l.href) ? "noopener" : undefined}>
-          <dt>{l.value}</dt>
-          <dd>{l.label}</dd>
-        </a>
-      </div>
-    ))}
-  </dl>
+  <div class="fig">
+    <Portrait src={href("portrait-900.jpg")} alt={`Portrait of ${profile.name}`} />
+  </div>
 </section>
 
 <style>
   .hero {
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    grid-template-areas: "text fig" "ledger ledger";
     gap: 40px 64px;
     padding-top: 56px;
+    align-items: start;
   }
-  .text { grid-area: text; align-self: center; }
+  .text { padding-top: 4px; }
   .eyebrow { display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; }
   .eyebrow a { color: inherit; border-bottom: 1px solid var(--line-2); }
   .eyebrow a:hover { color: var(--ink); border-color: var(--ink); }
@@ -81,71 +62,35 @@ const ext = (u: string) => /^https?:/.test(u);
     letter-spacing: -.03em;
     font-weight: 500;
   }
-  .thesis {
-    margin-top: 22px; max-width: 30ch;
-    font-family: var(--serif); font-size: clamp(22px, 2.3vw, 27px); line-height: 1.3;
+  .lede {
+    margin-top: 24px; max-width: 34ch;
+    font-family: var(--serif); font-size: clamp(21px, 2.1vw, 25px); line-height: 1.32;
     letter-spacing: -.01em; color: var(--ink);
-    text-wrap: balance;
+    text-wrap: pretty;
   }
-  .intro { margin-top: 18px; max-width: 60ch; font-size: 16.5px; color: var(--ink-2); text-wrap: pretty; }
-  .intro :global(a) { color: var(--ink); border-bottom: 1px solid var(--line-2); }
-  .intro :global(a:hover) { border-color: var(--ink); }
+  .lede :global(a) { color: var(--ink); border-bottom: 1px solid var(--line-2); }
+  .lede :global(a:hover) { border-color: var(--ink); }
+  .intro { margin-top: 16px; max-width: 62ch; font-size: 16px; color: var(--ink-2); text-wrap: pretty; }
+  .intro :global(strong) { color: var(--ink); }
+
+  .interests { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+  .interests ul { display: flex; flex-wrap: wrap; gap: 6px; }
+  .interests li {
+    padding: 5px 11px; border-radius: 999px;
+    border: 1px solid var(--line-2); font-size: 14px; color: var(--ink);
+  }
 
   .actions { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .profiles { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-left: 10px; }
   .profiles a { color: var(--ink-2); }
   .profiles a:hover { color: var(--accent); }
 
-  .fig { grid-area: fig; }
-  .shot { aspect-ratio: 1; box-shadow: var(--shadow); }
-  .play {
-    position: absolute; right: 12px; bottom: 12px; z-index: 2;
-    display: none; align-items: center; gap: 9px;
-    height: 38px; padding: 0 8px 0 14px; border-radius: 999px;
-    font: 500 14px/1 var(--sans); color: #fff;
-    background: rgba(14, 14, 15, .78);
-    border: 1px solid rgba(255, 255, 255, .16);
-    transition: background .15s, transform .15s;
-  }
-  :global(.js) .play { display: inline-flex; }
-  .play:hover { background: #0e0e0f; transform: translateY(-1px); }
-  .play .tri { width: 0; height: 0; border-left: 9px solid var(--hot); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
-  .play kbd { font-size: 11px; padding: 3px 6px; border-radius: 5px; background: rgba(255, 255, 255, .12); color: rgba(255, 255, 255, .8); }
-  /* the whole picture is the button, but only the chip says so */
-  .shot { cursor: default; }
-  :global(.js) .shot { cursor: pointer; }
-
-  figcaption { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--muted); }
-  figcaption .mono { font-size: 12px; }
-  .fig-n { color: var(--ink); margin-right: 6px; }
-  .js-only { display: none; }
-  :global(.js) .js-only { display: inline; }
-
-  .ledger {
-    grid-area: ledger;
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-    border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line);
-  }
-  .ledger > div + div { border-left: 1px solid var(--line); }
-  .ledger a { display: block; height: 100%; padding: 18px 18px 18px 0; color: inherit; }
-  .ledger > div + div a { padding-left: 20px; }
-  .ledger dt { font-family: var(--serif); font-size: 30px; line-height: 1.1; letter-spacing: -.02em; color: var(--ink); }
-  .ledger dd { margin-top: 6px; font-size: 13.5px; line-height: 1.35; color: var(--muted); }
-  .ledger a:hover dt { color: var(--accent); }
-
   @media (max-width: 960px) {
-    .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 32px 36px; }
+    .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: 32px 36px; }
   }
   @media (max-width: 760px) {
-    .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "text" "fig" "ledger"; padding-top: 28px; gap: 32px; }
+    .hero { grid-template-columns: minmax(0, 1fr); padding-top: 28px; gap: 36px; }
     .profiles { margin-left: 0; width: 100%; margin-top: 6px; }
-    .ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .ledger > div + div { border-left: 0; }
-    .ledger > div + div a { padding-left: 0; }
-    .ledger > div + div:nth-child(even) { border-left: 1px solid var(--line); }
-    .ledger > div + div:nth-child(even) a { padding-left: 16px; }
-    .ledger > div + div:nth-child(n + 3) { border-top: 1px solid var(--line); }
     .loc { display: none; }
-    .ledger dt { font-size: 26px; }
   }
 </style>

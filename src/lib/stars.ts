@@ -1,5 +1,5 @@
 /**
- * Live GitHub star counts, resolved once at build time.
+ * Live GitHub star counts, resolved at build time.
  *
  * One unauthenticated request covers every repo under the account, plus one
  * per repository that lives under someone else's. If a request fails —
@@ -8,10 +8,7 @@
  * the build log so a silently stale number is visible to whoever built it.
  */
 
-type StarMap = Record<string, number>; // "owner/name" → stars
-
 const USER = "RazinAleksandr";
-let cache: Promise<StarMap> | null = null;
 
 const get = (url: string) =>
   fetch(url, {
@@ -22,34 +19,43 @@ const get = (url: string) =>
     return res.json();
   });
 
-async function load(others: string[]): Promise<StarMap> {
-  const out: StarMap = {};
-  try {
-    const repos = (await get(`https://api.github.com/users/${USER}/repos?per_page=100&sort=updated`)) as {
-      full_name: string; stargazers_count: number;
-    }[];
-    for (const r of repos) out[r.full_name.toLowerCase()] = r.stargazers_count;
-    console.log(`[stars] fetched ${repos.length} repos from GitHub`);
-  } catch (err) {
-    console.warn(`[stars] falling back to the snapshot for ${USER}'s repos — ${(err as Error).message}`);
-  }
-  await Promise.all(
-    others.map(async (full) => {
-      try {
-        const r = (await get(`https://api.github.com/repos/${full}`)) as { stargazers_count: number };
-        out[full.toLowerCase()] = r.stargazers_count;
-      } catch (err) {
-        console.warn(`[stars] falling back to the snapshot for ${full} — ${(err as Error).message}`);
+let mine: Promise<Record<string, number>> | null = null;
+const others = new Map<string, Promise<number | undefined>>();
+
+function loadMine() {
+  return (mine ??= get(`https://api.github.com/users/${USER}/repos?per_page=100&sort=updated`).then(
+    (repos: { full_name: string; stargazers_count: number }[]) => {
+      console.log(`[stars] fetched ${repos.length} repos from GitHub`);
+      return Object.fromEntries(repos.map((r) => [r.full_name.toLowerCase(), r.stargazers_count]));
+    },
+    (err: Error) => {
+      console.warn(`[stars] falling back to the snapshot for ${USER}'s repos — ${err.message}`);
+      return {};
+    }
+  ));
+}
+
+function loadOther(full: string) {
+  const key = full.toLowerCase();
+  if (!others.has(key)) {
+    others.set(key, get(`https://api.github.com/repos/${full}`).then(
+      (r: { stargazers_count: number }) => r.stargazers_count,
+      (err: Error) => {
+        console.warn(`[stars] falling back to the snapshot for ${full} — ${err.message}`);
+        return undefined;
       }
-    })
-  );
-  return out;
+    ));
+  }
+  return others.get(key)!;
 }
 
 /** stars for each "owner/name", from GitHub when it answers */
 export async function liveStars(repos: string[]): Promise<(full: string, fallback?: number) => number> {
-  const others = repos.filter((r) => !r.toLowerCase().startsWith(`${USER.toLowerCase()}/`));
-  cache ??= load(others);
-  const map = await cache;
+  const map: Record<string, number> = { ...(await loadMine()) };
+  for (const full of repos) {
+    if (full.toLowerCase().startsWith(`${USER.toLowerCase()}/`)) continue;
+    const n = await loadOther(full);
+    if (n !== undefined) map[full.toLowerCase()] = n;
+  }
   return (full, fallback = 0) => map[full.toLowerCase()] ?? fallback;
 }

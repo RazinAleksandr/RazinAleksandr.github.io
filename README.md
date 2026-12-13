@@ -6,20 +6,18 @@ Paper and ink: a warm off-white page (or near-black, with the toggle), one
 blue for links and one orange that only ever means "live". Newsreader for names
 and headings, Inter for reading, JetBrains Mono for anything that is data.
 
-The page reads top to bottom as a business card first: who and what in one
-sentence, the four facts worth remembering, how to reach me, what I'm doing
-now. Then selected work, research, experience, news and honours, and a
-contact block.
+The page reads top to bottom as a business card first: who, where and with
+whom, the summary as the CV and LinkedIn have it, research interests, how to
+reach me, and a running strip of where I've worked. Then research (first,
+because it is the point), projects, experience, news and honours, and a
+contact block. Every list is newest first.
 
-**Fig. 1 is playable.** The portrait loops through the forward diffusion
-process and back. Press play (or `P`) and it runs to `t = 1000`; from that
-noise a small pixel world is sampled — a road through my timeline, one
-building per place — that behaves like a world model: it renders only what the
-player observes, a little ahead of where they face, and slowly forgets what
-they leave behind. Each pixel is a real sample of
-`x_t = sqrt(a_bar) x_0 + sqrt(1 - a_bar) e` at its tile's certainty. `G`
-shows the ground truth. Everything the world says is also on the page, so
-nothing depends on playing it.
+**Fig. 1** is the portrait under the diffusion process, set like a figure in
+a paper: the image, and under it the trajectory `x_1000 … x_0` as a strip of
+samples with a playhead. It loops on its own; move across it (or drag on
+glass) and the pointer is the timestep, noise on the left and the photograph
+on the right. Each noisy frame is a real sample of
+`x_t = sqrt(a_bar) x_0 + sqrt(1 - a_bar) e` with the cosine schedule.
 
 ## Running it
 
@@ -36,7 +34,7 @@ Node 22+. No other setup.
 
 | Route | What it is |
 | --- | --- |
-| `/` | Hero and Fig. 1, now, selected work, research, experience, news & honours, contact |
+| `/` | Hero and Fig. 1, where I've worked, research, projects, experience, news & honours, contact |
 | `/cv` | The CV as a PDF, embedded, with a download button |
 
 ## Where the content lives
@@ -45,13 +43,13 @@ All of it is data, not markup — edit these and the page follows:
 
 | File | What it drives |
 | --- | --- |
-| `src/data/profile.ts` | name, role, thesis line, intro, the four-fact ledger, the "Now" block, links, CV file |
-| `src/data/work.ts` | selected work: three featured entries and the "Also" list, each with its kind and my part |
-| `src/data/publications.ts` | papers, thumbnails, author marks, links; `bibtex` is required on every entry |
+| `src/data/profile.ts` | name, role, the summary, research interests, links, CV file |
+| `src/data/logos.ts` | the strip of where I've worked, newest first |
+| `src/data/publications.ts` | papers, thumbnails, author marks, links; `featured` sets one large with my part and the numbers; `bibtex` is required on every entry |
+| `src/data/work.ts` | projects: featured entries and the "Also" list, each with its kind and my part |
 | `src/data/experience.ts` | experience and education, newest first |
 | `src/data/news.ts` | the dated `YYYY.MM` news list |
 | `src/data/awards.ts` | honours |
-| `src/data/world.ts` | what each place in the playable Fig. 1 says |
 
 **Intro and news** take inline markdown — `**bold**`, `*italic*`, `` `code` ``,
 `[text](href)` — and nothing else; the text is escaped first, so data files
@@ -62,11 +60,13 @@ Open source, Founder, Competition), where it was done and, under "My part",
 what I did — so company work never reads as solo work. The TradingView figure
 is an illustration drawn in `CopilotFigure.astro`, not a screenshot.
 
-**The world** lives in `src/scripts/world/`: `map.ts` lays out and draws the
-map, `pixels.ts` has the sprite and the sign font, `engine.ts` runs the
-certainty field, the noise and the input. It is loaded the first time someone
-opens it, so the page itself carries none of it. To add a place, add a
-building in `map.ts` and its copy in `src/data/world.ts`.
+**Logos** are written newest first. The strip runs left to right back in
+time and starts over after the oldest; it pauses under the pointer, and with
+reduced motion it holds still and scrolls by hand. Each stop shows the mark,
+the name, `from — to` and the title. Each entry uses `img` (a file in
+`public/logos/`), or `icon` (a brand mark from `Icon.astro`, set next to the
+name), or neither, in which case the name is set in the display serif. Marks
+are drawn in ink and take their own colour back on hover.
 
 **Paper thumbnails** are paths relative to `public/` (e.g. `pubs/lua.jpg`)
 and get the site's base path at render time.
@@ -76,7 +76,7 @@ and get the site's base path at render time.
 
 **Star counts** come from the GitHub API at build time. If the API is
 unreachable or rate-limited the build falls back to the `stars` snapshot in
-`work.ts` and says so in the build log, so it never fails and never
+`work.ts` and `publications.ts` and says so in the build log, so it never fails and never
 silently shows a stale zero.
 
 ## Deploying

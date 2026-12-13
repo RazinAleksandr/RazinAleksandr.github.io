@@ -1,48 +1,68 @@
 ---
 /**
- * The portrait run through a diffusion process, the way the DDPM figure shows
- * it: the photograph is noised forward to pure Gaussian noise, then sampled
- * back. The intermediate frames are the real thing — per pixel,
+ * Fig. 1: the portrait under a diffusion process, set like a figure from a
+ * paper — the image, and under it the trajectory x_1000 … x_0 as a strip of
+ * samples with a playhead.
+ *
+ * Every noisy frame is the real thing — per pixel,
  *
  *     x_t = sqrt(a_bar) · x_0 + sqrt(1 - a_bar) · e,   e ~ N(0, I)
  *
  * with a_bar from the cosine schedule — so the face stays legible through the
  * grain on the way out and comes back out of it, rather than cross-fading.
- * A timestep counter runs alongside.
  *
- * Whoever arrives sees the photograph first: the clock only starts once it is
- * decoded and on screen, and the first hold is the longest. From there,
- * t=0 → t=1000 → t=0 — photograph, forward, noise, the way back — about eight
- * seconds a loop. It pauses off-screen and in a hidden tab, and with reduced
- * motion the photograph is simply there.
- *
- * It is also the door to the world model: on `portrait:noise` it runs
- * straight to t=1000 and holds there — the world is sampled from that noise —
- * and on `portrait:resume` it samples the photograph back.
+ * On its own it loops: the photograph, forward to pure noise, and back, about
+ * eight seconds, photograph first. Move across the image (or drag on glass)
+ * and the pointer is the timestep: noise on the left, the photograph on the
+ * right, the same way the strip reads. A sample in the strip can be clicked.
+ * Let go and it samples its way back to the photograph and carries on.
+ * It pauses off-screen and in a hidden tab; with reduced motion it does not
+ * play by itself, but can still be scrubbed.
  */
 interface Props { src: string; alt: string }
 const { src, alt } = Astro.props;
+const STEPS = [1000, 800, 600, 400, 200, 0];
 ---
 
-<div class="portrait" id="portrait">
-  <img src={src} alt={alt} id="portraitImg" width="900" height="900" fetchpriority="high" />
-  <canvas id="portraitCv" aria-hidden="true"></canvas>
-  <span class="step mono" id="portraitT" aria-hidden="true"></span>
-</div>
+<figure class="fig1">
+  <div class="frame shot" id="portrait">
+    <img src={src} alt={alt} id="portraitImg" width="900" height="900" fetchpriority="high" />
+    <canvas id="portraitCv" aria-hidden="true"></canvas>
+    <span class="step mono" id="portraitT" aria-hidden="true">t = 0000</span>
+    <span class="hint mono" aria-hidden="true">← noise · move to scrub t · image →</span>
+  </div>
+
+  <div class="traj">
+    <ol class="thumbs" aria-label="Samples along the trajectory">
+      {STEPS.map((t) => (
+        <li>
+          <button type="button" data-t={t} aria-label={`Show the portrait at t = ${t}`}>
+            <canvas aria-hidden="true"></canvas>
+          </button>
+          <span class="mono">{t === 0 ? <><i>x</i><sub>0</sub></> : t}</span>
+        </li>
+      ))}
+    </ol>
+    <div class="track" aria-hidden="true"><span class="head" id="portraitHead"></span></div>
+  </div>
+
+  <figcaption>
+    <span class="mono n">Fig. 1</span>
+    My portrait under the diffusion process, <i>x</i><sub>1000</sub> → <i>x</i><sub>0</sub>, cosine schedule.
+    <span class="js-only">Move or drag across it to scrub <span class="mono">t</span>.</span>
+  </figcaption>
+</figure>
 
 <style>
-  .portrait {
-    position: relative;
-    aspect-ratio: 1;
-    overflow: hidden;
-    background: var(--bg-2);
-  }
-  .portrait img, .portrait canvas {
+  .shot { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--bg-2); box-shadow: var(--shadow); touch-action: pan-y; }
+  .shot img, .shot canvas {
     position: absolute; inset: 0;
     width: 100%; height: 100%;
     object-fit: cover;
   }
-  .portrait canvas { opacity: 0; }
+  .shot canvas { opacity: 0; }
+  :global(.js) .shot { cursor: ew-resize; }
+
   /* the timestep, as a sampler would log it */
   .step {
     position: absolute; left: 12px; top: 12px;
@@ -52,6 +72,42 @@ const { src, alt } = Astro.props;
     opacity: 0; transition: opacity .35s;
     pointer-events: none;
   }
+  .hint {
+    position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
+    padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+    font-size: 10.5px; color: #fff; background: rgba(14, 14, 15, .62);
+    opacity: 0; transition: opacity .3s; pointer-events: none;
+  }
+  @media (hover: hover) { :global(.js) .shot:hover .hint { opacity: 1; } }
+  .shot.scrubbing .hint { opacity: 0 !important; }
+
+  .traj { margin-top: 12px; display: none; }
+  :global(.js) .traj { display: block; }
+  .thumbs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  .thumbs li { display: grid; gap: 5px; justify-items: center; }
+  .thumbs button {
+    position: relative; display: block; width: 100%; aspect-ratio: 1;
+    border-radius: 5px; overflow: hidden; background: var(--bg-2);
+    outline: 1px solid var(--line); outline-offset: 0;
+    transition: outline-color .15s, transform .15s;
+  }
+  .thumbs button:hover { transform: translateY(-1px); }
+  .thumbs button.on { outline: 2px solid var(--ink); }
+  .thumbs canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .thumbs .mono { font-size: 10.5px; color: var(--muted); }
+  .track { position: relative; height: 1px; margin: 8px calc(100% / 12) 0; background: var(--line-2); }
+  .head {
+    position: absolute; top: -3px; left: 100%; width: 7px; height: 7px; margin-left: -3.5px;
+    border-radius: 50%; background: var(--hot);
+  }
+
+  figcaption { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+  figcaption .mono { font-size: 12px; }
+  figcaption i, .thumbs i { font-family: var(--serif); font-size: 1.12em; }
+  sub { font-size: .72em; line-height: 0; }
+  .n { color: var(--ink); margin-right: 6px; }
+  .js-only { display: none; }
+  :global(.js) .js-only { display: inline; }
 </style>
 
 <script>
@@ -59,19 +115,22 @@ const { src, alt } = Astro.props;
   const img = document.getElementById("portraitImg") as HTMLImageElement | null;
   const cv = document.getElementById("portraitCv") as HTMLCanvasElement | null;
   const tag = document.getElementById("portraitT");
+  const head = document.getElementById("portraitHead");
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>(".fig1 .thumbs button")];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (box && img && cv && tag && !reduced) {
+  if (box && img && cv && tag && head) {
     const ctx = cv.getContext("2d", { alpha: false })!;
     // the sampler's own resolution — a latent grid, not the photograph's
     const MAX = 400;
     const STEPS = 1000;          // timesteps the counter walks, as in DDPM
     const REGRAIN = 45;          // ms between fresh noise draws (~22 fps)
-    // timeline, ms: the photograph, the forward pass, pure noise, the way back
+    // the loop, ms: the photograph, the forward pass, pure noise, the way back
     const PHOTO = 1500, FWD = 1800, NOISE = 600, REV = 3200;
     const LOOP = PHOTO + FWD + NOISE + REV;
-    // on arrival the photograph holds this much longer than it does in the loop
-    const LEAD = 500;
+    const LEAD = 500;            // the first hold of the photograph is longer
+    const BACK = 1400;           // ms to sample back to the photograph after a scrub
+    const HOLD = 2200;           // ms a clicked sample stays up
 
     /** quick at the two ends, lingering in the middle where the face still reads */
     const A = 0.75;
@@ -102,12 +161,34 @@ const { src, alt } = Astro.props;
       return seed;
     };
 
+    /** cover-crop the photograph into an n × n buffer */
+    function sample(n: number) {
+      const c = document.createElement("canvas");
+      c.width = n; c.height = n;
+      const sctx = c.getContext("2d", { willReadFrequently: true })!;
+      const iw = img!.naturalWidth, ih = img!.naturalHeight;
+      const k = Math.max(n / iw, n / ih);
+      sctx.drawImage(img!, (n - iw * k) / 2, (n - ih * k) / 2, iw * k, ih * k);
+      return sctx.getImageData(0, 0, n, n).data;
+    }
+    /** one draw of x_t into `out`: the grain lands on the image, not over it */
+    function noise(src: Uint8ClampedArray, out: ImageData, ab: number) {
+      const a = Math.sqrt(ab), b = Math.sqrt(1 - ab) * 127.5;
+      const dst = out.data;
+      for (let i = 0; i < dst.length; i += 4) {
+        dst[i]     = a * (src[i]     - 127.5) + b * LUT[rnd() & 8191] + 127.5;
+        dst[i + 1] = a * (src[i + 1] - 127.5) + b * LUT[rnd() & 8191] + 127.5;
+        dst[i + 2] = a * (src[i + 2] - 127.5) + b * LUT[rnd() & 8191] + 127.5;
+        dst[i + 3] = 255;
+      }
+    }
+
     let side = 0;
     let x0: Uint8ClampedArray | null = null;
     let out: ImageData | null = null;
     let ready = false;
+    let thumbsDrawn = 0;
 
-    /** (re)build the working buffers and cover-crop the photograph into them */
     function build() {
       const css = box!.clientWidth;
       if (!css || !img!.complete || !img!.naturalWidth) return false;
@@ -115,54 +196,52 @@ const { src, alt } = Astro.props;
       if (n === side && ready) return true;
       side = n;
       cv!.width = n; cv!.height = n;
-      const src = document.createElement("canvas");
-      src.width = n; src.height = n;
-      const sctx = src.getContext("2d", { willReadFrequently: true })!;
-      const iw = img!.naturalWidth, ih = img!.naturalHeight;
-      const k = Math.max(n / iw, n / ih);
-      sctx.drawImage(img!, (n - iw * k) / 2, (n - ih * k) / 2, iw * k, ih * k);
-      x0 = sctx.getImageData(0, 0, n, n).data;
+      x0 = sample(n);
       out = ctx.createImageData(n, n);
-      const p = out.data;
-      for (let i = 3; i < p.length; i += 4) p[i] = 255;
       ready = true;
       return true;
     }
 
-    function draw(ab: number) {
-      const a = Math.sqrt(ab), b = Math.sqrt(1 - ab) * 127.5;
-      const src = x0!, dst = out!.data;
-      for (let i = 0; i < dst.length; i += 4) {
-        dst[i]     = a * (src[i]     - 127.5) + b * LUT[rnd() & 8191] + 127.5;
-        dst[i + 1] = a * (src[i + 1] - 127.5) + b * LUT[rnd() & 8191] + 127.5;
-        dst[i + 2] = a * (src[i + 2] - 127.5) + b * LUT[rnd() & 8191] + 127.5;
+    /** the strip: one fixed sample per timestep, drawn once per size */
+    function drawThumbs() {
+      const w = buttons[0]?.clientWidth ?? 0;
+      if (!w || !img!.complete || !img!.naturalWidth) return;
+      const n = Math.max(32, Math.min(160, Math.round(w * Math.min(devicePixelRatio || 1, 2))));
+      if (n === thumbsDrawn) return;
+      thumbsDrawn = n;
+      const src = sample(n);
+      for (const b of buttons) {
+        const c = b.querySelector("canvas")!;
+        c.width = n; c.height = n;
+        const tctx = c.getContext("2d")!;
+        const o = tctx.createImageData(n, n);
+        noise(src, o, abar(Number(b.dataset.t) / STEPS));
+        tctx.putImageData(o, 0, 0);
       }
-      ctx.putImageData(out!, 0, 0);
     }
 
-    let raf = 0, t0 = 0, running = false, lastDraw = -1, lastT = -1;
-    let s = 0;
-    /** a run the world model asked for, instead of the loop */
-    let forced: { from: number; to: number; at: number; dur: number } | null = null;
-    let holding = false;   // at t=1000 while the world is open
+    // ------------------------------------------------------------ state --
+    // loop: playing by itself · scrub: the pointer is t · hold: a clicked
+    // sample · back: sampling back to the photograph before the loop resumes
+    type Mode = "loop" | "scrub" | "hold" | "back";
+    let mode: Mode = "loop";
+    let s = 0, scrubTo = 0, holdUntil = 0;
+    let back = { from: 0, at: 0 };
+    let raf = 0, t0 = 0, running = false, lastDraw = -1, lastT = -1, lastOn = -1;
 
     function frame(now: number) {
       if (!running) return;
       if (!build()) { raf = requestAnimationFrame(frame); return; }
       if (!t0) t0 = now;
 
-      if (forced) {
-        const k = Math.min(1, (now - forced.at) / forced.dur);
-        s = forced.to > forced.from
-          ? forced.from + (1 - forced.from) * k * k   // into the noise, gathering speed
-          : forced.from * (1 - ramp(k));              // and back out at the loop's pace
-        if (k >= 1) {
-          if (forced.to === 1) { holding = true; }
-          else { holding = false; t0 = now - LEAD; } // back to the loop, photograph first
-          forced = null;
-        }
-      } else if (holding) {
-        s = 1;
+      if (mode === "scrub") s = scrubTo;
+      else if (mode === "hold") { s = scrubTo; if (now > holdUntil) goBack(now); }
+      else if (mode === "back") {
+        const k = Math.min(1, (now - back.at) / BACK);
+        s = back.from * (1 - ramp(k));
+        if (k >= 1) { mode = "loop"; t0 = now - LEAD; }
+      } else if (reduced) {
+        s = 0;
       } else {
         const e = now - t0;
         const t = e < LEAD ? 0 : (e - LEAD) % LOOP;
@@ -176,41 +255,77 @@ const { src, alt } = Astro.props;
         cv!.style.opacity = "0";
         tag!.style.opacity = "0";
       } else {
-        if (now - lastDraw > REGRAIN) { draw(abar(s)); lastDraw = now; }
+        // a scrub redraws as fast as the pointer moves; the loop keeps its grain rate
+        if (now - lastDraw > REGRAIN) { noise(x0!, out!, abar(s)); ctx.putImageData(out!, 0, 0); lastDraw = now; }
         cv!.style.opacity = s < 0.06 ? (s / 0.06).toFixed(3) : "1";
         tag!.style.opacity = "1";
-        const step = Math.round(s * STEPS);
-        if (step !== lastT) { tag!.textContent = `t = ${String(step).padStart(4, "0")}`; lastT = step; }
       }
+      const step = Math.round(s * STEPS);
+      if (step !== lastT) { tag!.textContent = `t = ${String(step).padStart(4, "0")}`; lastT = step; }
+      // the playhead: the strip runs t = 1000 on the left to x0 on the right
+      head!.style.left = `${(1 - s) * 100}%`;
+      const on = Math.round((1 - s) * (buttons.length - 1));
+      if (on !== lastOn) { buttons.forEach((b, i) => b.classList.toggle("on", i === on)); lastOn = on; }
       raf = requestAnimationFrame(frame);
+    }
+
+    function goBack(now = performance.now()) {
+      box!.classList.remove("scrubbing");
+      if (reduced) { mode = "loop"; return; }
+      mode = "back"; back = { from: s, at: now };
     }
 
     function start() {
       if (running || document.hidden) return;
       running = true;
-      if (!forced && !holding) t0 = 0;
       lastDraw = -1;
+      if (mode === "loop") t0 = 0;
+      drawThumbs();
       raf = requestAnimationFrame(frame);
     }
     function stop() {
       running = false;
       cancelAnimationFrame(raf);
-      if (!holding) { cv!.style.opacity = "0"; tag!.style.opacity = "0"; }
     }
 
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()), { threshold: 0.2 });
+    // ------------------------------------------------------------ input --
+    const at = (e: PointerEvent) => {
+      const r = box.getBoundingClientRect();
+      const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      return 1 - x;  // left edge: pure noise · right edge: the photograph
+    };
+    let dragging = false;
+    box.addEventListener("pointerenter", (e) => {
+      if (e.pointerType !== "mouse") return;
+      mode = "scrub"; scrubTo = at(e); lastDraw = -1; box.classList.add("scrubbing");
+    });
+    box.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "mouse" || dragging) { mode = "scrub"; scrubTo = at(e); lastDraw = -1; box.classList.add("scrubbing"); }
+    });
+    box.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") goBack(); });
+    // on glass: a horizontal drag scrubs, a vertical one still scrolls the page
+    box.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse") return;
+      dragging = true; mode = "scrub"; scrubTo = at(e); lastDraw = -1;
+    });
+    const release = (e: PointerEvent) => {
+      if (e.pointerType === "mouse" || !dragging) return;
+      dragging = false; mode = "hold"; holdUntil = performance.now() + 900;
+    };
+    box.addEventListener("pointerup", release);
+    box.addEventListener("pointercancel", release);
+
+    buttons.forEach((b) => b.addEventListener("click", () => {
+      scrubTo = Number(b.dataset.t) / STEPS;
+      mode = "hold"; holdUntil = performance.now() + HOLD; lastDraw = -1;
+      start();
+    }));
+
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()), { threshold: 0.15 });
     io.observe(box);
     document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
-    if (!img.complete) img.addEventListener("load", () => { ready = false; });
-
-    addEventListener("portrait:noise", () => {
-      forced = { from: s, to: 1, at: performance.now(), dur: 380 };
-      start();
-    });
-    addEventListener("portrait:resume", () => {
-      forced = { from: 1, to: 0, at: performance.now(), dur: 1600 };
-      holding = false;
-      start();
-    });
+    const redo = () => { ready = false; thumbsDrawn = 0; drawThumbs(); };
+    if (!img.complete) img.addEventListener("load", redo);
+    new ResizeObserver(() => { thumbsDrawn = 0; drawThumbs(); }).observe(buttons[0] ?? box);
   }
 </script>

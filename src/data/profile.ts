@@ -1,6 +1,6 @@
 /**
  * Everything about the person, in one place. Kept short on purpose: the page
- * is not the CV — the CV is on /cv. Facts follow the CV PDF.
+ * is not the CV — the CV is on /cv. The wording follows the CV and LinkedIn.
  */
 
 export const profile = {
@@ -13,42 +13,17 @@ export const profile = {
   location: "Sofia, Bulgaria",
   email: "razin.x.aleks@gmail.com",
 
-  /** one sentence: what I work on, said so someone outside the field gets it */
-  thesis:
-    "I work on generative world models: models that predict how the visual world changes when an agent acts in it.",
+  /** the first sentence under the name: where, and with whom — inline markdown */
+  lede:
+    "Research Scientist at [INSAIT](https://insait.ai/) and ELLIS PhD researcher, advised by [Dr. Jinjin Gu](https://scholar.google.com/citations?hl=en&user=uMQ-G-QAAAAJ) (INSAIT) and [Prof. Marc Pollefeys](https://scholar.google.com/citations?hl=en&user=YYH0BjEAAAAJ) (ETH Zurich).",
 
-  /** where now, then where before — inline markdown */
+  /** then the rest of the summary, as the CV has it — inline markdown */
   intro:
-    "Research Scientist at [INSAIT](https://insait.ai/) and ELLIS PhD student with [Jinjin Gu](https://scholar.google.com/citations?hl=en&user=uMQ-G-QAAAAJ) and [Marc Pollefeys](https://scholar.google.com/citations?hl=en&user=YYH0BjEAAAAJ) (ETH Zürich). Before this, I wrote a first-author ECCV 2026 paper on fast high-resolution diffusion, built the agent harness and evaluation for TradingView's AI Copilot, post-trained night-HDR video for the Huawei Mate 70, and founded a computer-vision startup that was acquired.",
+    "About five years of industry experience in applied research (Huawei) and production ML engineering. First and corresponding author of an **ECCV 2026** paper on diffusion latent upscaling (#1 Hugging Face Daily Paper); led quantized post-training of night-HDR video restoration shipped on Huawei devices; built a multi-agent multimodal AI copilot for TradingView (2M+ monthly users); founded a computer vision startup, acquired in 2025.",
 
-  tagline: "Generative world models and visual agents for embodied AI.",
+  interests: ["Visual agents", "Generative world models", "Embodied AI"],
 
-  /** the four numbers a reader should leave with */
-  ledger: [
-    { value: "ECCV 2026", label: "first & corresponding author", href: "#research" },
-    { value: "#1", label: "Hugging Face Daily Paper", href: "https://huggingface.co/papers/2511.10629" },
-    { value: "2M+", label: "monthly users, TradingView AI Copilot", href: "#work" },
-    { value: "ELLIS", label: "PhD programme, top 15% of 6,000+", href: "https://ellis.eu/student/2026-aleksandr-razin" },
-  ],
-
-  /** what I'm doing now — the part of the page that changes most */
-  now: {
-    updated: "December 2026",
-    items: [
-      {
-        verb: "Researching",
-        body: "World models for embodied agents in the [visual cognition and intelligence](https://insait.ai/dr-jinjin-gu/) group at INSAIT.",
-      },
-      {
-        verb: "Building",
-        body: "[Real](https://real-agents.dev/), an open-source Mac app for running many coding agents at once.",
-      },
-      {
-        verb: "Writing",
-        body: "[How I run ten coding agents at once without losing track of who's waiting](https://real-agents.dev/blog/many-coding-agents/)",
-      },
-    ],
-  },
+  tagline: "Visual agents, generative world models and embodied AI.",
 
   links: {
     github: "https://github.com/RazinAleksandr",

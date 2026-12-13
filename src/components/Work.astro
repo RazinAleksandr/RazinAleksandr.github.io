@@ -1,10 +1,9 @@
 ---
 /**
- * Selected work. Three featured entries — one research, one industry, one
- * open source — each with a figure, what it is, what my part was and the
- * numbers; then a short list of the rest. Every entry is labelled with its
- * kind and where it was done, so the reader never has to guess whose work
- * it was.
+ * Projects, newest first: the featured ones with a figure, what it is, what
+ * my part was and the numbers; then a short list of the rest. Every entry is
+ * labelled with its kind and where it was done, so the reader never has to
+ * guess whose work it was. The papers are in Publications.astro.
  */
 import { featured, more, type Work } from "../data/work";
 import { liveStars } from "../lib/stars";
@@ -19,11 +18,11 @@ const base = import.meta.env.BASE_URL;
 const src = (p: string) => `${base}${p}`.replace(/\/{2,}/g, "/");
 ---
 
-<section class="section" id="work" aria-labelledby="work-h">
+<section class="section" id="projects" aria-labelledby="projects-h">
   <div class="section-head">
-    <span class="num">01</span>
-    <h2 id="work-h">Selected work</h2>
-    <span class="aside">research · industry · open source</span>
+    <span class="num">02</span>
+    <h2 id="projects-h">Projects</h2>
+    <span class="aside">industry · open source · newest first</span>
   </div>
 
   <ol class="featured">
