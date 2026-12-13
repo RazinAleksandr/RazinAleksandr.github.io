@@ -101,7 +101,11 @@ const year = new Date().getFullYear();
       {home && (
         <div class="contact" id="contact">
           <p class="signal">{profile.seeking.what} in {profile.seeking.areas}.</p>
-          <p>If your team works on these, email me at <a href={`mailto:${profile.email}`}>{profile.email}</a>. The <a href={href("cv")}>CV</a> has the details.</p>
+          <p>If your team works on these, write to me at <a href={`mailto:${profile.email}`}>{profile.email}</a>.</p>
+          <div class="actions">
+            <a class="btn primary" href={`mailto:${profile.email}`}>Email</a>
+            <a class="btn" href={href("cv")}>CV</a>
+          </div>
         </div>
       )}
       <p class="fine dots">
@@ -114,8 +118,9 @@ const year = new Date().getFullYear();
 </html>
 
 <style>
-  .foot { margin-top: 72px; padding-bottom: 48px; }
-  .contact { padding-top: 24px; border-top: 2px solid var(--signal); }
-  .contact p + p { margin-top: 6px; color: var(--ink-2); }
+  .foot { margin-top: 88px; padding-bottom: 48px; }
+  .contact { padding: 24px 0 0; border-top: 1px solid var(--line); }
+  .contact p + p { margin-top: 4px; color: var(--ink-2); }
+  .contact .actions { margin-top: 16px; }
   .fine { margin-top: 40px; font-size: 13.5px; color: var(--muted); }
 </style>

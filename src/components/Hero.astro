@@ -1,9 +1,9 @@
 ---
 /**
- * The top of the page, laid out the way research pages are: on the left the
- * name, what I'm looking for and the summary as LinkedIn has it; on the
- * right the portrait with the ways to reach me under it, so the two columns
- * end together. On a phone it reads name, portrait, summary, contacts.
+ * The top of the page. Beside the portrait: the name, where I work and with
+ * whom, what I'm looking for, and the ways to reach me. Under it, the rest of
+ * the summary as the CV has it. On a phone the portrait floats beside the
+ * first lines instead of sitting above the name.
  */
 import { profile } from "../data/profile";
 import { inlineMd } from "../lib/inline";
@@ -22,66 +22,51 @@ const links: [string, string][] = [
 ---
 
 <header class="hero">
-  <div class="left">
-    <div class="head">
-      <h1>{profile.name}</h1>
-      <p class="signal seeking">{profile.seeking.what} in {profile.seeking.areas}.</p>
-    </div>
-    <div class="bio">
-      <p set:html={inlineMd(`${profile.lede} ${profile.intro}`)} />
-      <p>Research interests: {interests}.</p>
-    </div>
+  <h1>{profile.name}</h1>
+  <div class="photo">
+    <Portrait src={href("portrait-900.jpg")} alt={`Portrait of ${profile.name}`} />
   </div>
-
-  <div class="right">
-    <div class="photo">
-      <Portrait src={href("portrait-900.jpg")} alt={`Portrait of ${profile.name}`} />
+  <p class="lede" set:html={inlineMd(profile.lede)} />
+  <p class="signal seeking">{profile.seeking.what} in {profile.seeking.areas}.</p>
+  <div class="reach">
+    <div class="actions">
+      <a class="btn primary" href={`mailto:${profile.email}`}>Email</a>
+      <a class="btn" href={href("cv")}>CV</a>
     </div>
-    <div class="contact">
-      <div class="actions">
-        <a class="btn primary" href={`mailto:${profile.email}`}>Email me</a>
-        <a class="btn" href={href("cv")}>CV</a>
-      </div>
-      <ul class="links">
-        {links.map(([t, u]) => <li><a href={u} target="_blank" rel="noopener">{t}</a></li>)}
-      </ul>
-    </div>
+    <p class="dots links">
+      {links.map(([t, u]) => <a href={u} target="_blank" rel="noopener">{t}</a>)}
+    </p>
   </div>
 </header>
 
+<div class="bio">
+  <p set:html={inlineMd(profile.intro)} />
+  <p>Research interests: {interests}.</p>
+</div>
+
 <style>
   .hero {
-    display: grid; grid-template-columns: minmax(0, 1fr) 208px; gap: 0 40px;
-    padding-top: 72px;
+    display: grid; grid-template-columns: minmax(0, 1fr) 216px;
+    grid-template-areas: "name photo" "lede photo" "seek photo" "reach photo";
+    grid-template-rows: auto auto auto 1fr;
+    gap: 0 44px; padding-top: 80px;
   }
-  h1 { font-size: 38px; letter-spacing: -.02em; line-height: 1.1; }
-  .seeking { margin-top: 12px; font-size: 17px; line-height: 1.45; }
-  .bio { margin-top: 20px; color: var(--ink-2); }
-  .bio p + p { margin-top: 12px; }
+  h1 { grid-area: name; font-size: 36px; letter-spacing: -.02em; line-height: 1.15; }
+  .photo { grid-area: photo; align-self: center; }
+  .lede { grid-area: lede; margin-top: 12px; font-size: 17px; line-height: 1.55; color: var(--ink-2); }
+  .seeking { grid-area: seek; margin-top: 14px; font-size: 16px; line-height: 1.5; }
+  .reach { grid-area: reach; margin-top: 22px; }
+  .links { margin-top: 12px; font-size: 15px; }
+
+  .bio { margin-top: 32px; color: var(--ink-2); }
+  .bio p + p { margin-top: 10px; }
   .bio :global(strong) { color: var(--ink); font-weight: 600; }
 
-  .contact { margin-top: 18px; }
-  .actions { display: flex; gap: 8px; }
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; height: 38px; padding: 0 16px;
-    border: 1px solid var(--ink); border-radius: 6px;
-    font-size: 15px; font-weight: 500; text-decoration: none; color: var(--ink);
-  }
-  .btn:hover { background: var(--tint); }
-  .btn.primary { flex: 1; background: var(--ink); color: var(--bg); }
-  .btn.primary:hover { opacity: .86; background: var(--ink); }
-  .links { margin-top: 14px; display: grid; gap: 3px; }
-
   @media (max-width: 640px) {
-    .hero { display: flex; flex-direction: column; padding-top: 36px; }
-    /* the columns dissolve so the blocks can be put in reading order */
-    .left, .right { display: contents; }
-    .head { order: 1; }
-    .photo { order: 2; width: 168px; margin-top: 20px; }
-    .bio { order: 3; }
-    .contact { order: 4; margin-top: 22px; }
-    h1 { font-size: 32px; }
-    .btn.primary { flex: none; }
-    .links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+    .hero { display: block; padding-top: 40px; }
+    h1 { font-size: 30px; }
+    .photo { float: right; width: 112px; margin: 14px 0 6px 16px; }
+    .lede { font-size: 16px; }
+    .reach { clear: both; padding-top: 2px; }
   }
 </style>

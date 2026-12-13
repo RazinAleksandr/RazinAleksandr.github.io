@@ -1,7 +1,6 @@
 ---
-/** News, then honours: two dated lists, one after the other. */
+/** News: short, dated, newest first. */
 import { news } from "../data/news";
-import { awards } from "../data/awards";
 import { inlineMd } from "../lib/inline";
 ---
 
@@ -12,21 +11,6 @@ import { inlineMd } from "../lib/inline";
       <li>
         <span class="when">{n.date}</span>
         <span class="what" set:html={inlineMd(n.body)} />
-      </li>
-    ))}
-  </ul>
-</section>
-
-<section class="section" id="honours" aria-labelledby="honours-h">
-  <h2 id="honours-h">Honours</h2>
-  <ul class="rows">
-    {awards.map((a) => (
-      <li>
-        <span class="when">{a.year}</span>
-        <span>
-          <span class="what">{a.href ? <a href={a.href} target="_blank" rel="noopener">{a.title}</a> : a.title}</span>
-          <span class="more">{a.detail}</span>
-        </span>
       </li>
     ))}
   </ul>

@@ -1,17 +1,15 @@
 ---
 /**
- * Research, first on the page. Papers newest first. The featured paper shows
- * its figure across the column; the others have a thumbnail beside them that
- * runs the full height of their text, so nothing hangs under a short image.
- * Every paper is its title (to the project page when there is one), authors
- * with me in bold, venue, one or two sentences, and links.
+ * Research, first on the page, newest first, the way research homepages list
+ * papers: a thumbnail, then the title (to the project page when there is
+ * one), authors with me in bold, the venue with any honour in red, one or two
+ * sentences, and links. The main paper sits on a pale wash.
  */
 import { publications, type Publication } from "../data/publications";
 import { profile } from "../data/profile";
 import { liveStars } from "../lib/stars";
+import Thumb from "./Thumb.astro";
 
-const base = import.meta.env.BASE_URL;
-const src = (p: string) => `${base}${p}`.replace(/\/{2,}/g, "/");
 const stars = await liveStars(publications.flatMap((p) => (p.repo ? [p.repo] : [])));
 const main = (p: Publication) => p.links.find((l) => l.label === "Project page") ?? p.links[0];
 ---
@@ -19,31 +17,27 @@ const main = (p: Publication) => p.links.find((l) => l.label === "Project page")
 <section class="section" id="research" aria-labelledby="research-h">
   <h2 id="research-h">Research</h2>
 
-  <ol class="pubs">
+  <ol>
     {publications.map((p, i) => {
       const n = p.repo ? stars(p.repo, p.stars) : 0;
       const to = main(p);
       return (
-        <li class:list={["pub", p.featured ? "featured" : p.image && "row"]}>
-          {p.image && (
-            <a class:list={[p.featured ? "fig" : "thumb", p.fit]} href={to?.href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-              <img src={src(p.image)} alt="" loading={p.featured ? "eager" : "lazy"} decoding="async" />
-            </a>
-          )}
-          <div class="text">
-          <h3>{to ? <a href={to.href} target="_blank" rel="noopener">{p.title}</a> : p.title}</h3>
-          <p class="authors">
-            {p.authors.map((a, k) => <>{k > 0 && ", "}{a.me ? <b>{a.name}</b> : a.name}{a.mark && <sup>{a.mark}</sup>}</>)}
-          </p>
-          <p class="venue"><i>{p.venue} {p.year}</i>{p.note && <>, <span class="honour">{p.note}</span></>}</p>
-          <p class="abstract">{p.abstract}</p>
-          <p class="dots links">
-            {p.links.map((l) => (
-              <a href={l.href} target="_blank" rel="noopener">{l.label}{l.label === "Code" && n > 0 && <span class="n"> ({n} ★)</span>}</a>
-            ))}
-            <button type="button" data-bib={i} aria-expanded="false" aria-controls={`bib-${i}`}>BibTeX</button>
-          </p>
-          <pre class="bib" id={`bib-${i}`} hidden><code>{p.bibtex}</code></pre>
+        <li class:list={["entry", p.featured && "hl"]}>
+          {p.image && <Thumb image={p.image} hover={p.hover} fit={p.fit} href={to?.href} />}
+          <div>
+            <h3>{to ? <a href={to.href} target="_blank" rel="noopener">{p.title}</a> : p.title}</h3>
+            <p class="line authors">
+              {p.authors.map((a, k) => <>{k > 0 && ", "}{a.me ? <b>{a.name}</b> : a.name}{a.mark && <sup>{a.mark}</sup>}</>)}
+            </p>
+            <p class="line"><i>{p.venue}</i>, {p.year}{p.note && <> <span class="honour">({p.note})</span></>}</p>
+            <p class="about">{p.abstract}</p>
+            <p class="dots links">
+              {p.links.map((l) => (
+                <a href={l.href} target="_blank" rel="noopener">{l.label}{l.label === "Code" && n > 0 && <span class="n"> ({n} ★)</span>}</a>
+              ))}
+              <button type="button" data-bib={i} aria-expanded="false" aria-controls={`bib-${i}`}>BibTeX</button>
+            </p>
+            <pre class="bib" id={`bib-${i}`} hidden><code>{p.bibtex}</code></pre>
           </div>
         </li>
       );
@@ -53,41 +47,17 @@ const main = (p: Publication) => p.links.find((l) => l.label === "Project page")
 </section>
 
 <style>
-  .pub + .pub { margin-top: 28px; }
-  /* a row: the thumbnail runs the full height of the text beside it */
-  .row { display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: 20px; }
-  .thumb {
-    position: relative; display: block; min-height: 110px;
-    border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #fff;
-  }
-  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .thumb.contain img { object-fit: contain; padding: 6px; }
-  @media (max-width: 560px) {
-    .row { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-    .thumb { aspect-ratio: 2 / 1; min-height: 0; }
-  }
-  .featured { padding-bottom: 6px; }
-  .fig { display: block; margin-bottom: 16px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #faf9f7; }
-  .fig img { width: 100%; height: auto; }
-  h3 { font-size: 16px; line-height: 1.4; }
-  h3 a { text-decoration: none; }
-  h3 a:hover { text-decoration: underline; }
-  .featured h3 { font-size: 18px; }
-  .authors { margin-top: 3px; color: var(--muted); }
   .authors b { color: var(--ink); font-weight: 600; }
   .authors sup { font-size: 10px; margin-left: 1px; }
-  .venue { color: var(--ink-2); }
-  .honour { color: var(--ink); font-weight: 600; }
-  .abstract { margin-top: 6px; color: var(--ink-2); }
-  .links { margin-top: 6px; }
-  .links button { text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: .18em; }
-  .links button:hover { text-decoration-color: currentColor; }
+  .links button { color: var(--link); }
+  .links button:hover { text-decoration: underline; text-underline-offset: .18em; }
   .n { color: var(--muted); }
   .bib {
-    margin-top: 10px; padding: 12px 14px; border-radius: 6px; background: var(--tint);
+    margin-top: 10px; padding: 12px 14px; border-radius: 8px; background: var(--tint);
     overflow-x: auto; font-size: 12.5px; line-height: 1.55; color: var(--ink-2);
   }
-  .legend { margin-top: 22px; font-size: 13.5px; color: var(--muted); }
+  .hl .bib { background: var(--bg); }
+  .legend { margin-top: 24px; font-size: 14px; color: var(--muted); }
   .legend sup { font-size: 10px; }
 </style>
 

@@ -2,16 +2,18 @@
 
 Personal site — Astro, static, deployed to GitHub Pages by Actions.
 
-One column, the system's own typeface, black on white (or the reverse,
-following the OS). Links are underlined text and lists are plain lists. The
-only colour is red, and it only says what I'm looking for. No web fonts.
+Laid out the way research homepages are (Barron, Mildenhall, Peebles): one
+column, the system's own typeface, blue links, a thumbnail beside every paper
+and project, the main paper on a pale wash. Red marks two things: what I'm
+looking for, and honours next to a venue. Light or dark follows the OS. No
+web fonts.
 
-The page opens with the name and the internship I'm looking for, the summary
-as LinkedIn has it, and beside them the portrait with Email and CV buttons
-and profile links under it; then a running strip of where I've worked.
-Then research (first, because it is the point), projects, experience,
-education, news and honours, and it ends where it began: the internship and
-my email. Every list is newest first.
+The page opens with the name, where I work and with whom, the internship I'm
+looking for, Email and CV buttons and profile links, with the portrait
+beside them; the rest of the summary follows, then a running strip of where
+I've worked. Then research (first, because it is the point), projects, news,
+experience, education and honours, and it ends where it began: the
+internship, my email and the same two buttons. Every list is newest first.
 
 **The portrait** runs the forward diffusion process and back on a loop; move
 across it (or drag on glass) and the pointer is the timestep, noise on the
@@ -33,7 +35,7 @@ Node 22+. No other setup.
 
 | Route | What it is |
 | --- | --- |
-| `/` | Name and portrait, where I've worked, research, projects, experience, education, news, honours, contact |
+| `/` | Name and portrait, where I've worked, research, projects, news, experience, education, honours, contact |
 | `/cv` | The CV as a PDF, embedded, with a download button |
 
 ## Where the content lives
@@ -44,8 +46,8 @@ All of it is data, not markup — edit these and the page follows:
 | --- | --- |
 | `src/data/profile.ts` | name, role, the summary, research interests, what I'm looking for (`seeking`), links, CV file |
 | `src/data/logos.ts` | the strip of where I've worked, newest first |
-| `src/data/publications.ts` | papers, author marks, links; `featured` shows the paper's figure across the column, the rest get a thumbnail as tall as their text (`fit: "contain"` keeps a figure uncropped); `bibtex` is required on every entry |
-| `src/data/work.ts` | projects: things with a public link, each with what kind of work it was and my part |
+| `src/data/publications.ts` | papers, author marks, links, thumbnail (`image`, optional `hover`, `fit: "contain"` for a diagram); `featured` puts a paper on the wash; `bibtex` is required on every entry |
+| `src/data/work.ts` | projects: things with a public link, each with a thumbnail, what kind of work it was and my part |
 | `src/data/experience.ts` | experience and education, newest first; `org` can be a list of places, each with its own link |
 | `src/data/news.ts` | the dated `YYYY.MM` news list: only what the page says nowhere else |
 | `src/data/awards.ts` | honours |
@@ -67,9 +69,12 @@ the name, the dates and the title. Each entry uses `img` (a wordmark in
 not square), `icon` (a mark from `Icon.astro`), or none of these. Marks are
 flattened to ink.
 
-**Paper figures** are paths relative to `public/` (e.g. `pubs/lua.jpg`)
-and get the site's base path at render time. The figure and the title of a
-paper go to its project page when it has one.
+**Thumbnails** live in `public/thumbs/`, 4:3, at least 400 px wide, cut from
+each paper's own figure or the product's public screenshots; paths in the
+data files are relative to `public/` and get the site's base path at render
+time. `hover` is a second image that fades in under the pointer: what the
+model sees (LUA's upscaled latent, the crawler's depth map). The thumbnail
+and the title of a paper go to its project page when it has one.
 
 **The CV** is `public/cv/Aleksandr_Razin_CV.pdf`. Replace the file and update
 `cv.updated` in `profile.ts`.
@@ -101,6 +106,8 @@ Content comes from the CV. These were verified independently:
 | *Infrastructures* 2022 | DOI `10.3390/infrastructures7060075` |
 | Dr. Jinjin Gu at INSAIT | [insait.ai/dr-jinjin-gu](https://insait.ai/dr-jinjin-gu/) |
 | LUA timing, author marks | [project page](https://razinaleksandr.github.io/latent-upscaling-adapter/) |
-| AI Copilot capabilities | [TradingView launch post](https://www.tradingview.com/blog/en/ai-copilot-now-on-tradingview-61231/) |
+| AI Copilot capabilities, its thumbnail | [TradingView launch post](https://www.tradingview.com/blog/en/ai-copilot-now-on-tradingview-61231/) (preview image) |
+| QA paper summary | [abstract, Scientific and Technical Journal of ITMO](https://doi.org/10.17586/2226-1494-2024-24-6-1024-1034) |
+| Robot crawler summary | [abstract, MDPI](https://www.mdpi.com/2412-3811/7/6/75) |
 | Real | [github.com/RazinAleksandr/real-app](https://github.com/RazinAleksandr/real-app), [real-agents.dev](https://real-agents.dev/) |
 | Saint Petersburg State University crest | [en.wikipedia.org, File:Coat of arms of SPbU.svg](https://en.wikipedia.org/wiki/File:Coat_of_arms_of_SPbU.svg) |

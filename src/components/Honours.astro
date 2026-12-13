@@ -1,0 +1,19 @@
+---
+/** Honours, newest first: the year, what, and one line on how selective. */
+import { awards } from "../data/awards";
+---
+
+<section class="section" id="honours" aria-labelledby="honours-h">
+  <h2 id="honours-h">Honours</h2>
+  <ul class="rows">
+    {awards.map((a) => (
+      <li>
+        <span class="when">{a.year}</span>
+        <span>
+          <span class="what">{a.href ? <a href={a.href} target="_blank" rel="noopener">{a.title}</a> : a.title}</span>
+          <span class="more">{a.detail}</span>
+        </span>
+      </li>
+    ))}
+  </ul>
+</section>

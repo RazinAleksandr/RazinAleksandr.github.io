@@ -1,10 +1,12 @@
 ---
 /**
- * Projects, newest first: title, what kind of work and where, what it is,
- * my part when it was a team's, and links.
+ * Projects, newest first, laid out like the papers: a thumbnail, the title,
+ * what kind of work and where, what it is, my part when it was a team's,
+ * and links.
  */
 import { projects } from "../data/work";
 import { liveStars } from "../lib/stars";
+import Thumb from "./Thumb.astro";
 
 const stars = await liveStars(projects.flatMap((w) => (w.repo ? [w.repo] : [])));
 ---
@@ -15,16 +17,19 @@ const stars = await liveStars(projects.flatMap((w) => (w.repo ? [w.repo] : [])))
     {projects.map((w) => {
       const n = w.repo ? stars(w.repo, w.stars) : 0;
       return (
-        <li class="item">
-          <h3><a href={w.links[0]?.href} target="_blank" rel="noopener">{w.title}</a></h3>
-          <p class="meta">{w.meta}</p>
-          <p class="summary">{w.summary}</p>
-          {w.role && <p class="summary"><b>My part:</b> {w.role[0].toLowerCase() + w.role.slice(1)}</p>}
-          <p class="dots links">
-            {w.links.map((l) => (
-              <a href={l.href} target="_blank" rel="noopener">{l.label}{l.label === "GitHub" && n > 0 && <span class="n"> ({n} ★)</span>}</a>
-            ))}
-          </p>
+        <li class="entry">
+          {w.image && <Thumb image={w.image} href={w.links[0]?.href} />}
+          <div>
+            <h3><a href={w.links[0]?.href} target="_blank" rel="noopener">{w.title}</a></h3>
+            <p class="line meta">{w.meta}</p>
+            <p class="about">{w.summary}</p>
+            {w.role && <p class="about"><b>My part:</b> {w.role[0].toLowerCase() + w.role.slice(1)}</p>}
+            <p class="dots links">
+              {w.links.map((l) => (
+                <a href={l.href} target="_blank" rel="noopener">{l.label}{l.label === "GitHub" && n > 0 && <span class="n"> ({n} ★)</span>}</a>
+              ))}
+            </p>
+          </div>
         </li>
       );
     })}
@@ -32,13 +37,7 @@ const stars = await liveStars(projects.flatMap((w) => (w.repo ? [w.repo] : [])))
 </section>
 
 <style>
-  .item + .item { margin-top: 24px; }
-  h3 { font-size: 16px; line-height: 1.4; }
-  h3 a { text-decoration: none; }
-  h3 a:hover { text-decoration: underline; }
   .meta { color: var(--muted); }
-  .summary { margin-top: 4px; color: var(--ink-2); }
-  .summary b { color: var(--ink); font-weight: 600; }
-  .links { margin-top: 4px; }
+  .about b { color: var(--ink); font-weight: 600; }
   .n { color: var(--muted); }
 </style>

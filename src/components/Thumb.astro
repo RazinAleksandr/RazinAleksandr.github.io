@@ -1,0 +1,15 @@
+---
+/**
+ * The picture beside a paper or a project, linking where the title links.
+ * `hover` fades in over it under the pointer.
+ */
+interface Props { image: string; hover?: string; fit?: "contain"; href?: string }
+const { image, hover, fit, href } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const src = (p: string) => `${base}${p}`.replace(/\/{2,}/g, "/");
+---
+
+<a class:list={["thumb", fit]} href={href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+  <img src={src(image)} alt="" loading="lazy" decoding="async" />
+  {hover && <img class="alt" src={src(hover)} alt="" loading="lazy" decoding="async" />}
+</a>

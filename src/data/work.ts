@@ -18,6 +18,8 @@ export type Project = {
   summary: string;
   /** what I did, for work done in a team; empty for my own projects */
   role?: string;
+  /** thumbnail, relative to public/ */
+  image?: string;
   links: { label: string; href: string }[];
   repo?: string;
   stars?: number;
@@ -33,6 +35,7 @@ export const projects: Project[] = [
       { label: "real-agents.dev", href: "https://real-agents.dev/" },
       { label: "GitHub", href: "https://github.com/RazinAleksandr/real-app" },
     ],
+    image: "thumbs/real.jpg",
     repo: "RazinAleksandr/real-app",
     stars: 5,
   },
@@ -41,6 +44,7 @@ export const projects: Project[] = [
     meta: "Industry, 2025–2026, Senior ML Engineer at TradingView",
     summary:
       "An AI assistant in the TradingView chart panel, used by 2M+ people a month. It reads the chart you have open and can switch symbols, add indicators, draw levels, set alerts and write Pine Script.",
+    image: "thumbs/copilot.jpg",
     role: "Engineered the agent harness and the full offline and online evaluation, for thousands of tools and hundreds of agents.",
     links: [{ label: "Launch post", href: "https://www.tradingview.com/blog/en/ai-copilot-now-on-tradingview-61231/" }],
   },
