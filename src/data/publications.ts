@@ -17,6 +17,8 @@ export type Publication = {
   note?: string;
   abstract: string;
   image?: string;
+  /** "contain" for a figure that must not be cropped; photos fill their frame */
+  fit?: "contain";
   /** shown with its figure across the column */
   featured?: boolean;
   /** GitHub repo for the live star count; `stars` is the snapshot if the API is down */
@@ -73,6 +75,7 @@ export const publications: Publication[] = [
     abstract:
       "Fine-tuning pretrained language models on structured, diverse online forum data to improve question answering in the programming domain.",
     image: "pubs/qa-model.png",
+    fit: "contain",
     links: [
       { label: "DOI", href: "https://doi.org/10.17586/2226-1494-2024-24-6-1024-1034" },
       { label: "Journal", href: "https://ntv.ifmo.ru/en/article/23225/gorbatovskiy_a.v._i_dr.uluchshenie_voprosno-otvetnyh_sistem_v_oblasti_programmirovaniya_s_doobucheniem_yazykovyh_modeley_na_strukturirovannyh_raznorodnyh_dannyh_onlayn-forumov.htm" },

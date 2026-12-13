@@ -6,8 +6,9 @@ One column, the system's own typeface, black on white (or the reverse,
 following the OS). Links are underlined text and lists are plain lists. The
 only colour is red, and it only says what I'm looking for. No web fonts.
 
-The page opens with the name and the internship I'm looking for, then the
-summary as LinkedIn has it, links, and a running strip of where I've worked.
+The page opens with the name and the internship I'm looking for, the summary
+as LinkedIn has it, and beside them the portrait with Email and CV buttons
+and profile links under it; then a running strip of where I've worked.
 Then research (first, because it is the point), projects, experience,
 education, news and honours, and it ends where it began: the internship and
 my email. Every list is newest first.
@@ -43,10 +44,10 @@ All of it is data, not markup — edit these and the page follows:
 | --- | --- |
 | `src/data/profile.ts` | name, role, the summary, research interests, what I'm looking for (`seeking`), links, CV file |
 | `src/data/logos.ts` | the strip of where I've worked, newest first |
-| `src/data/publications.ts` | papers, author marks, links; `featured` shows the paper's figure; `bibtex` is required on every entry |
+| `src/data/publications.ts` | papers, author marks, links; `featured` shows the paper's figure across the column, the rest get a thumbnail as tall as their text (`fit: "contain"` keeps a figure uncropped); `bibtex` is required on every entry |
 | `src/data/work.ts` | projects: things with a public link, each with what kind of work it was and my part |
 | `src/data/experience.ts` | experience and education, newest first; `org` can be a list of places, each with its own link |
-| `src/data/news.ts` | the dated `YYYY.MM` news list |
+| `src/data/news.ts` | the dated `YYYY.MM` news list: only what the page says nowhere else |
 | `src/data/awards.ts` | honours |
 
 **Intro and news** take inline markdown — `**bold**`, `*italic*`, `` `code` ``,

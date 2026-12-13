@@ -1,6 +1,7 @@
 /**
- * Experience and education, newest first, as the CV has them. One line each:
- * the page says where and as what; the CV says the rest.
+ * Experience and education, newest first, as the CV has them. The recent
+ * jobs carry a line on what I did there; the early ones are just where and
+ * as what. The CV says the rest.
  */
 export type Stop = {
   when: string;
@@ -52,21 +53,18 @@ export const experience: Stop[] = [
     org: "ITMO University",
     href: "https://www.topuniversities.com/universities/itmo-university",
     role: "Deep Learning Engineer",
-    line: "Detection and segmentation pipelines. Distilled segmentation models to 20% fewer FLOPs with no loss in accuracy.",
   },
   {
     when: "2021",
     org: "Mining University",
     href: "https://www.topuniversities.com/universities/saint-petersburg-mining-university",
     role: "Research Intern",
-    line: "On-device detection and segmentation for pipeline-inspection robots.",
   },
   {
     when: "2020–2021",
     org: "Saint Petersburg State University",
     href: QS("saint-petersburg-state-university"),
     role: "Mathematics Teacher, part-time",
-    line: "Taught olympiad-level mathematics and programming to students preparing for university entrance exams.",
   },
 ];
 

@@ -66,8 +66,8 @@ a:hover { text-decoration-color: currentColor; }
 .page { max-width: calc(var(--col) + 48px); margin: 0 auto; padding: 0 24px; }
 
 /* a section: a plain heading, then its list */
-.section { margin-top: 64px; }
-.section > h2 { font-size: 17px; margin-bottom: 18px; }
+.section { margin-top: 64px; padding-top: 26px; border-top: 1px solid var(--line); }
+.section > h2 { font-size: 23px; letter-spacing: -.01em; margin-bottom: 22px; }
 .section .sub { margin-top: 32px; margin-bottom: 10px; font-size: 15px; font-weight: 600; color: var(--muted); }
 
 /* rows of a dated list: the date in its own narrow column */
