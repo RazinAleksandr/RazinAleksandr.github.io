@@ -15,11 +15,11 @@ export const profile = {
 
   /**
    * The bio, two paragraphs, no lists: who and on what now; then what came
-   * before — the paper, the jobs, the startup — and the degree.
+   * before — the jobs, the startup — and the degree.
    */
   intro: [
     "I'm a Research Scientist at [INSAIT](https://insait.ai/) and an [ELLIS PhD student](https://ellis.eu/student/2026-aleksandr-razin), advised by [Dr. Jinjin Gu](https://scholar.google.com/citations?hl=en&user=uMQ-G-QAAAAJ) (INSAIT) and [Prof. Marc Pollefeys](https://scholar.google.com/citations?hl=en&user=YYH0BjEAAAAJ) (ETH Zürich). My research focuses on **visual agents, generative world models and embodied AI.**",
-    "Before that, I spent about five years in applied research and production ML. I'm the first and corresponding author of [LUA](https://razinaleksandr.github.io/latent-upscaling-adapter/) (ECCV 2026), latent upscaling for diffusion models, which became the [#1 Hugging Face Daily Paper](https://huggingface.co/papers/2511.10629). At [Huawei](https://www.huawei.com/) I led quantized post-training of night-HDR video restoration models shipped on Huawei devices; at [TradingView](https://www.tradingview.com/) I built a multi-agent multimodal [AI copilot](https://www.tradingview.com/blog/en/ai-copilot-now-on-tradingview-61231/) used by 2M+ people a month; and I founded a computer-vision startup, acquired in 2025. I hold an M.Sc. in Machine Learning with honours from [ITMO University](https://www.topuniversities.com/universities/itmo-university).",
+    "Before that, I spent about five years in applied research and production ML. At [Huawei](https://www.huawei.com/) I led quantized post-training of night-HDR video restoration models shipped on Huawei devices; at [TradingView](https://www.tradingview.com/) I built a multi-agent multimodal [AI copilot](https://www.tradingview.com/blog/en/ai-copilot-now-on-tradingview-61231/) used by 2M+ people a month; and I founded a computer-vision startup, acquired in 2025. I hold an M.Sc. in Machine Learning with honours from [ITMO University](https://www.topuniversities.com/universities/itmo-university).",
   ],
 
   tagline: "Visual agents and generative world models for embodied AI.",
