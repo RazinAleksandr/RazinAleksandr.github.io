@@ -78,6 +78,11 @@ const src = (p: string) => `${base}${p}`.replace(/\/{2,}/g, "/");
   .line :global(a) { color: var(--accent); }
   .line :global(a:hover) { color: var(--rose); }
 
+  /* narrower desktops: give the line the room the years do not need */
+  @media (max-width: 1180px) and (min-width: 641px) {
+    .timeline li { grid-template-columns: 84px 40px minmax(0, 1fr); gap: 12px; }
+    .timeline li::before { left: calc(84px + 12px + 20px); }
+  }
   @media (max-width: 640px) {
     .timeline li { grid-template-columns: 40px minmax(0, 1fr); gap: 4px 14px; }
     .timeline li::before { left: 20px; }
