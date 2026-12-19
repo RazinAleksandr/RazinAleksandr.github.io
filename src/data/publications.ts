@@ -14,6 +14,8 @@ export type Publication = {
   year: string;
   /** Shown in italics after the year, e.g. "main track". */
   track?: string;
+  /** Where the title and figure lead: the published paper. Falls back to the first link. */
+  url?: string;
   /** Short note after the venue, e.g. an award. Every entry has `bibtex`. */
   note?: string;
   abstract: string;
@@ -33,12 +35,13 @@ export const publications: Publication[] = [
     venue: "ECCV",
     year: "2026",
     track: "main track",
+    url: "https://doi.org/10.1007/978-3-032-37026-6_3",
     note: "#1 Hugging Face Daily Paper",
     abstract:
       "Diffusion models pay for resolution twice: denoising at scale, then post-hoc super-resolution that adds artifacts after decoding. LUA upscales the latent before the single VAE decode instead — a drop-in module with no change to the base model and no extra diffusion stage. 2× faster at 2K and over 20× at 4K, transferable across SDXL, SD3 and FLUX.",
     image: "pubs/lua.jpg",
     links: [
-      { label: "ECCV", href: "https://doi.org/10.1007/978-3-032-37026-6_3" },
+      { label: "arXiv", href: "https://arxiv.org/abs/2511.10629" },
       { label: "Project page", href: "https://alexrazin.com/latent-upscaling-adapter/" },
       { label: "Code", href: "https://github.com/vaskers5/LUA" },
       { label: "Hugging Face", href: "https://huggingface.co/papers/2511.10629" },
