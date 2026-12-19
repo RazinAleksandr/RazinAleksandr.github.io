@@ -21,7 +21,7 @@ export const projects: Project[] = [
     name: "Real",
     dates: "Dec 2026 – Present",
     blurb:
-      "An open-source desktop app for running many Claude Code and Codex agents at once, grouped into Spaces, with an iPhone companion.",
+      "An open-source desktop app for working on many projects at once together with AI agents, with an iPhone companion.",
     image: "projects/real.jpg",
     focus: "left center",
     links: [
