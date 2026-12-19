@@ -35,7 +35,7 @@ export const experience: Job[] = [
     role: "Senior ML Engineer",
     org: "TradingView",
     href: "https://www.tradingview.com/",
-    line: "Built the agent harness and evaluation for [AI Copilot](https://www.tradingview.com/blog/en/ai-copilot-now-on-tradingview-61231/), used by 2M+ people a month.",
+    line: "Built TradingView's multi-agent [AI Copilot](https://www.tradingview.com/blog/en/ai-copilot-now-on-tradingview-61231/), used by 2M+ people a month.",
     icon: "tradingview",
     color: "#131722",
   },
