@@ -4,7 +4,7 @@ import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
-  site: "https://razinaleksandr.github.io",
+  site: "https://alexrazin.com",
   base: "/",
   trailingSlash: "ignore",
   integrations: [mdx(), sitemap()],
