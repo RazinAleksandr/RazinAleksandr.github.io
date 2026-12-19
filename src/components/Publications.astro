@@ -14,17 +14,17 @@ const src = (p: string) => `${base}${p}`.replace(/\/{2,}/g, "/");
   <ul class="pubs">
     {publications.map((p, i) => (
       <li class="card">
-        <a class="fig" href={p.url ?? p.links[0]?.href ?? "#"} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <a class="fig" href={p.links[0]?.href ?? "#"} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
           {p.image && <img src={src(p.image)} alt="" />}
         </a>
         <div class="text">
           <h3 class="title">
-            {p.url ?? p.links[0] ? <a href={p.url ?? p.links[0].href} target="_blank" rel="noopener">{p.title}</a> : p.title}
+            {p.links[0] ? <a href={p.links[0].href} target="_blank" rel="noopener">{p.title}</a> : p.title}
           </h3>
           <p class="authors">
             {p.authors.map((a, k) => <>{k > 0 && ", "}{a.me ? <b>{a.name}</b> : a.name}</>)}
           </p>
-          <p class="venue"><i>{p.venue} {p.year}{p.track && ` ${p.track}`}</i>{p.note && <span class="note"> · {p.note}</span>}</p>
+          <p class="venue"><i>{p.venue} {p.year}</i>{p.note && <span class="note"> · {p.noteHref ? <a href={p.noteHref} target="_blank" rel="noopener">{p.note}</a> : p.note}</span>}</p>
           <div class="links">
             {p.links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
             <button type="button" data-bib={i} aria-expanded="false">BibTeX</button>
@@ -61,6 +61,8 @@ const src = (p: string) => `${base}${p}`.replace(/\/{2,}/g, "/");
   .authors b { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
   .venue { margin-top: 4px; font-size: 15.5px; color: var(--ink-2); }
   .note { color: var(--rose); }
+  .note a { color: inherit; }
+  .note a:hover { text-decoration: underline; }
   .links { margin-top: 12px; }
 
   .bib {
