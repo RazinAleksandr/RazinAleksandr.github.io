@@ -19,6 +19,9 @@
   --badge:   #6948c9;
   --notice:  #f2edff;
   --notice-line: #d7c9fa;
+  --alert:   #b3261e;
+  --alert-bg: #fdeeec;
+  --alert-line: #f1b9b3;
   --top-bg:   rgba(251, 250, 248, .82);
   --shadow:  0 10px 30px rgba(54, 37, 76, .12);
 
@@ -47,6 +50,9 @@
   --badge:   #7b5cff;
   --notice:  rgba(255, 255, 255, .055);
   --notice-line: rgba(200, 181, 255, .32);
+  --alert:   #ff8f86;
+  --alert-bg: rgba(255, 96, 84, .1);
+  --alert-line: rgba(255, 128, 118, .34);
   --top-bg:   rgba(18, 10, 28, .55);
   --shadow:  0 10px 30px rgba(0, 0, 0, .35);
 }

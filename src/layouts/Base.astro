@@ -120,6 +120,11 @@ const nav = [
     </header>
 
     <div class:list={["wrap", "layout", !withSide && "single"]}>
+      {withSide && <p class="seeking">
+        <span class="seeking-dot" aria-hidden="true"></span>
+        <span><strong>Looking for a research internship in 2027</strong> in world models, visual agents and digital humans.</span>
+        <a href={`mailto:${profile.email}?subject=Research%20internship%202027`}>Get in touch →</a>
+      </p>}
       {withSide && <aside class="side">
         <div class="photo">
           <a href={href("")} aria-label="Home">
@@ -188,11 +193,27 @@ const nav = [
   .layout {
     display: grid;
     grid-template-columns: var(--side) minmax(0, 1fr);
-    gap: 64px;
+    gap: 28px 64px;
     padding-top: 44px;
   }
   /* pages other than the profile: one column, the profile is a click away */
   .layout.single { grid-template-columns: minmax(0, 1fr); max-width: 880px; }
+
+  /* the internship call: the first thing on the page, across both columns */
+  .seeking {
+    grid-column: 1 / -1;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px;
+    padding: 12px 18px;
+    font-size: 17px; line-height: 1.45;
+    color: var(--alert);
+    background: var(--alert-bg);
+    border: 1px solid var(--alert-line);
+    border-radius: var(--radius);
+  }
+  .seeking strong { color: inherit; }
+  .seeking-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--alert); }
+  .seeking a { margin-left: auto; color: var(--alert); font-weight: 600; white-space: nowrap; }
+  .seeking a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
   .side {
     position: sticky; top: 76px; align-self: start;
@@ -216,6 +237,11 @@ const nav = [
 
   @media (max-width: 880px) {
     .layout { grid-template-columns: 1fr; gap: 28px; padding-top: 28px; }
+    .seeking { font-size: 15.5px; padding: 12px 14px; }
+    .seeking { align-items: flex-start; }
+    .seeking-dot { margin-top: 8px; }
+    .seeking > span:not(.seeking-dot) { flex: 1 1 calc(100% - 20px); min-width: 0; }
+    .seeking a { margin-left: 20px; }
     .side {
       position: static;
       grid-template-columns: 112px minmax(0, 1fr);

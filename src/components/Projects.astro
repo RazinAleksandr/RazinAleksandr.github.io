@@ -1,69 +1,68 @@
 ---
 /**
- * Selected work as cards. Repositories link to GitHub and carry a star count
- * fetched at build time, falling back to the snapshot in projects.ts when the
- * API is unreachable; anything else carries its standing instead.
+ * Projects as three identical cards: the picture on top at one fixed ratio,
+ * then the name, the dates, one sentence and the links, pinned to the bottom
+ * so the cards line up however long the sentence is.
  */
 import { projects } from "../data/projects";
-import { liveStars } from "../lib/stars";
-import Icon from "./Icon.astro";
 
-const stars = await liveStars();
-const owner = (p: (typeof projects)[number]) => p.owner ?? "RazinAleksandr";
-const list = projects.map((p) => ({
-  ...p,
-  url: p.repo ? `https://github.com/${owner(p)}/${p.repo}` : p.href!,
-  // a repo under someone else's account is not in our star map
-  count: p.repo ? (p.owner ? p.stars : (stars[p.repo] ?? p.stars)) ?? 0 : 0,
-  foot: p.repo ? `${owner(p)}/${p.repo} · ${p.lang}` : p.meta,
-}));
+const base = import.meta.env.BASE_URL;
+const src = (p: string) => `${base}${p}`.replace(/\/{2,}/g, "/");
 ---
 
 <section class="section" id="projects">
   <h2>Projects</h2>
   <ul class="grid">
-    {list.map((p) => (
-      <li class:list={[p.wide && "wide"]}>
-        <a class="card" href={p.url} target="_blank" rel="noopener">
-          <span class="head">
-            <span class="name">{p.name}</span>
-            {p.count > 0 && <span class="tag mono"><Icon name="star" size={11} /> {p.count}</span>}
-            {p.standing && <span class="tag medal mono">{p.standing}</span>}
-          </span>
-          <span class="blurb">{p.blurb}</span>
-          <span class="meta mono">{p.foot}</span>
+    {projects.map((p) => (
+      <li class="card">
+        <a class="fig" href={p.links[0].href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src={src(p.image)} alt="" loading="lazy" />
         </a>
+        <div class="text">
+          <h3 class="name"><a href={p.links[0].href} target="_blank" rel="noopener">{p.name}</a></h3>
+          <p class="mono dates">{p.dates}</p>
+          <p class="blurb">{p.blurb}</p>
+          <div class="links">
+            {p.links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
+          </div>
+        </div>
       </li>
     ))}
   </ul>
 </section>
 
 <style>
-  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-  .wide { grid-column: 1 / -1; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .card {
-    display: grid; gap: 6px; height: 100%;
-    padding: 16px 18px;
-    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-    color: var(--ink);
+    display: flex; flex-direction: column;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
     transition: background .2s, border-color .2s;
   }
-  .card:hover { background: var(--card-2); border-color: var(--line-2); color: var(--ink); }
-  .head { display: flex; align-items: baseline; gap: 10px; }
-  .name { font-size: 19px; font-weight: 500; }
-  .card:hover .name { color: var(--rose); }
-  .tag { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; color: var(--accent); white-space: nowrap; }
-  /* a standing is a claim, so it is set apart from the running metadata */
-  .medal {
-    color: var(--ink);
-    padding: 3px 9px; border-radius: 999px;
-    border: 1px solid var(--line-2); background: rgba(123, 92, 255, .16);
-  }
-  .blurb { font-size: 15.5px; line-height: 1.5; color: var(--ink-2); }
-  .meta { font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  @media (max-width: 640px) {
+  .card:hover { background: var(--card-2); border-color: var(--line-2); }
+
+  .fig { display: block; background: #fff; border-bottom: 1px solid var(--line); }
+  .fig img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+
+  .text { display: flex; flex-direction: column; flex: 1; padding: 14px 16px 16px; }
+  .name { font-size: 19px; font-weight: 500; line-height: 1.25; }
+  .name a { color: var(--ink); }
+  .name a:hover { color: var(--rose); }
+  .dates { margin-top: 4px; font-size: 12px; }
+  .blurb { margin-top: 8px; font-size: 15.5px; line-height: 1.5; color: var(--ink-2); }
+  /* links sit on the card's floor, so three cards end on one line */
+  .links { margin-top: auto; padding-top: 12px; font-size: 14.5px; }
+
+  @media (max-width: 1080px) and (min-width: 881px), (max-width: 640px) {
     .grid { grid-template-columns: 1fr; }
-    .head { flex-wrap: wrap; gap: 6px 10px; }
-    .tag { margin-left: 0; }
+    .card { flex-direction: row; }
+    .fig { flex: none; width: 38%; border-bottom: 0; border-right: 1px solid var(--line); }
+    .fig img { height: 100%; }
+  }
+  @media (max-width: 420px) {
+    .card { flex-direction: column; }
+    .fig { width: 100%; border-right: 0; border-bottom: 1px solid var(--line); }
   }
 </style>
