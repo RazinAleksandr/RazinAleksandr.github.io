@@ -82,6 +82,7 @@ const src = (p: string) => `${base}${p}`.replace(/\/{2,}/g, "/");
   @media (max-width: 1180px) and (min-width: 641px) {
     .timeline li { grid-template-columns: 84px 40px minmax(0, 1fr); gap: 12px; }
     .timeline li::before { left: calc(84px + 12px + 20px); }
+    .line { font-size: 14.25px; }
   }
   @media (max-width: 640px) {
     .timeline li { grid-template-columns: 40px minmax(0, 1fr); gap: 4px 14px; }
