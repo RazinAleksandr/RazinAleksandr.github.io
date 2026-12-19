@@ -44,7 +44,7 @@ export const experience: Job[] = [
     years: "2025",
     role: "Founder",
     org: "Own startup",
-    line: "Shipped diffusion-based ad generation and retail analytics. Acquired in 2025.",
+    line: "Implemented diffusion-based ad generation. Acquired in 2025.",
     img: "logos/startup.svg",
     tile: "#111",
   },
