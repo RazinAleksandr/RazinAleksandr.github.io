@@ -12,6 +12,8 @@ export type Publication = {
   authors: { name: string; me?: boolean }[];
   venue: string;
   year: string;
+  /** Shown in italics after the year, e.g. "main track". */
+  track?: string;
   /** Short note after the venue, e.g. an award. Every entry has `bibtex`. */
   note?: string;
   abstract: string;
@@ -30,12 +32,13 @@ export const publications: Publication[] = [
     ],
     venue: "ECCV",
     year: "2026",
+    track: "main track",
     note: "#1 Hugging Face Daily Paper",
     abstract:
       "Diffusion models pay for resolution twice: denoising at scale, then post-hoc super-resolution that adds artifacts after decoding. LUA upscales the latent before the single VAE decode instead — a drop-in module with no change to the base model and no extra diffusion stage. 2× faster at 2K and over 20× at 4K, transferable across SDXL, SD3 and FLUX.",
     image: "pubs/lua.jpg",
     links: [
-      { label: "arXiv", href: "https://arxiv.org/abs/2511.10629" },
+      { label: "ECCV", href: "https://doi.org/10.1007/978-3-032-37026-6_3" },
       { label: "Project page", href: "https://alexrazin.com/latent-upscaling-adapter/" },
       { label: "Code", href: "https://github.com/vaskers5/LUA" },
       { label: "Hugging Face", href: "https://huggingface.co/papers/2511.10629" },
@@ -43,8 +46,12 @@ export const publications: Publication[] = [
     bibtex: `@inproceedings{razin2026lua,
   title     = {LUA: Latent Upscaling Adapter for Diffusion-Based Image Synthesis},
   author    = {Razin, Aleksandr and Kazantsev, Danil and Makarov, Ilya},
-  booktitle = {European Conference on Computer Vision (ECCV)},
+  booktitle = {Computer Vision -- ECCV 2026},
+  series    = {Lecture Notes in Computer Science},
+  publisher = {Springer},
+  pages     = {37--54},
   year      = {2026},
+  doi       = {10.1007/978-3-032-37026-6_3},
   eprint    = {2511.10629},
   archivePrefix = {arXiv},
   primaryClass  = {cs.CV}
