@@ -53,7 +53,7 @@ export const experience: Job[] = [
     role: "Research Scientist",
     org: "Huawei",
     href: "https://www.huawei.com/",
-    line: "Smartphone video generation and restoration. Led Mate 70 night-HDR quantization.",
+    line: "Research in restoration and generation models, with contributions in production.",
     icon: "huawei",
     color: "#c7000b",
   },
