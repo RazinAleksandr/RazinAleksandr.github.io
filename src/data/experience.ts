@@ -62,7 +62,7 @@ export const experience: Job[] = [
     role: "Research Engineer",
     org: "ITMO University",
     href: QS("itmo-university"),
-    line: "Detection and segmentation models for banknote and fake-stamp checks.",
+    line: "End-to-end ML for detection and segmentation, from data to distillation.",
     img: "logos/itmo-mark.svg",
     tile: "#1c1c22",
   },
