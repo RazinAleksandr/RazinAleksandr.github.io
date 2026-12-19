@@ -43,7 +43,7 @@ export const experience: Job[] = [
     years: "2025",
     role: "Founder",
     org: "Own startup",
-    line: "Ad generation and retail video analytics. Acquired in 2025.",
+    line: "Trained diffusion models for ad generation and built video analytics for retail. Acquired in 2025.",
     img: "logos/startup.svg",
     tile: "#111",
   },
