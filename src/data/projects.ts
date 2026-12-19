@@ -1,57 +1,54 @@
 /**
- * Selected work, in the order it should be read.
- *
- * Most entries are repositories: give `repo` and the card links to GitHub and
- * carries a live star count. `stars` is a fallback snapshot — the real number
- * is fetched from the GitHub API at build time (see src/lib/stars.ts) and
- * falls back to this when the API is unreachable or rate-limited, so a build
- * never fails on it and a stale number never silently looks live.
- *
- * An entry that is not a repository gives `href` and `meta` instead, and may
- * carry a `standing` — where the work placed.
+ * Projects, newest first — the same three, in the same order, as on LinkedIn.
+ * Every card has the same parts: a picture, the name, the dates, one sentence,
+ * links. `image` is relative to public/; the first link is where the card's
+ * picture and name go.
  */
 
 export type Project = {
   name: string;
+  /** "Mon YYYY – Mon YYYY", or "– Present" */
+  dates: string;
   blurb: string;
-  /** a GitHub repository: the card links there and shows its star count */
-  repo?: string;
-  owner?: string;
-  lang?: string;
-  stars?: number;
-  /** anything that is not a repository — the card links here */
-  href?: string;
-  /** the footer line, when there is no owner/repo to print */
-  meta?: string;
-  /** where it placed, e.g. a Kaggle medal */
-  standing?: string;
-  /** the first card spans the grid */
-  wide?: boolean;
+  image: string;
+  /** object-position for the crop, when the centre is not the point */
+  focus?: string;
+  links: { label: string; href: string }[];
 };
 
 export const projects: Project[] = [
   {
-    name: "OTTO — Multi-Objective Recommender System",
+    name: "Real",
+    dates: "Dec 2026 – Present",
     blurb:
-      "Kaggle competition on session-based recommendation over a billion e-commerce events: predicting the next clicks, carts and orders for each session.",
-    standing: "Bronze · top 10% of 2,574 teams",
-    href: "https://www.kaggle.com/alexandrrazin/competitions",
-    meta: "kaggle.com · 2023",
-    wide: true,
+      "An open-source app for working on many projects at once together with AI agents, on desktop and iPhone.",
+    image: "projects/real.jpg",
+    focus: "left center",
+    links: [
+      { label: "real-agents.dev", href: "https://real-agents.dev/" },
+      { label: "GitHub", href: "https://github.com/RazinAleksandr/real-app" },
+    ],
   },
   {
-    name: "LUA",
-    repo: "LUA",
-    owner: "vaskers5",
-    blurb: "Latent Upscaling Adapter — the ECCV 2026 paper's reference implementation.",
-    lang: "Python",
-    stars: 62,
+    name: "Latent Upscaling Adapter",
+    dates: "Dec 2025 – Feb 2026",
+    blurb:
+      "A drop-in adapter that upscales the latent before decoding: single-pass 2K/4K synthesis. ECCV 2026.",
+    image: "projects/lua.jpg",
+    links: [
+      { label: "Project page", href: "https://razinaleksandr.github.io/latent-upscaling-adapter/" },
+      { label: "Code", href: "https://github.com/vaskers5/LUA" },
+    ],
   },
   {
-    name: "vastkit",
-    repo: "vastkit",
-    blurb: "Agent skill for renting and running jobs on Vast.ai GPUs.",
-    lang: "Python",
-    stars: 3,
+    name: "Kaggle: OTTO Recommender",
+    dates: "Nov 2022 – Feb 2023",
+    blurb:
+      "A multi-objective recommender for clicks, carts and orders in e-commerce sessions. Bronze medal, top 10% of 2,574 teams.",
+    image: "projects/otto.jpg",
+    links: [
+      { label: "Competition", href: "https://www.kaggle.com/competitions/otto-recommender-system" },
+      { label: "Profile", href: "https://www.kaggle.com/alexandrrazin/competitions" },
+    ],
   },
 ];

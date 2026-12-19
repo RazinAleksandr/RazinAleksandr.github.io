@@ -14,12 +14,12 @@ export const profile = {
   email: "razin.x.aleks@gmail.com",
 
   /**
-   * The bio: who, where now and on what (bold), where before, degree.
-   * Two short paragraphs, inline markdown, no numbers.
+   * The bio, two paragraphs, no lists: who and on what now; then what came
+   * before — the jobs, the startup — and the degree.
    */
   intro: [
-    "I'm Aleksandr Razin, a Research Scientist at [INSAIT](https://insait.ai/) and an ELLIS PhD student, advised by [Dr. Jinjin Gu](https://scholar.google.com/citations?hl=en&user=uMQ-G-QAAAAJ) (INSAIT) and [Prof. Marc Pollefeys](https://scholar.google.com/citations?hl=en&user=YYH0BjEAAAAJ) (ETH Zürich). My research focuses on **visual agents and generative world models for embodied AI.**",
-    "Prior to this, I worked on video restoration and diffusion models at Huawei, founded a computer-vision startup, and built the agentic copilot at TradingView. I earned my M.Sc. in Machine Learning at ITMO University.",
+    "I'm a Research Scientist at [INSAIT](https://insait.ai/) and an [ELLIS PhD student](https://ellis.eu/student/2026-aleksandr-razin), advised by [Dr. Jinjin Gu](https://scholar.google.com/citations?hl=en&user=uMQ-G-QAAAAJ) (INSAIT) and [Prof. Marc Pollefeys](https://scholar.google.com/citations?hl=en&user=YYH0BjEAAAAJ) (ETH Zürich). My research focuses on **visual agents, generative world models and embodied AI.**",
+    "Previously, I spent about five years in applied research and production ML. At [Huawei](https://www.huawei.com/) I worked on video restoration and diffusion models, and led the quantized post-training of a night-HDR video network shipped on Huawei devices. In 2025 I founded a computer-vision startup, which was acquired the same year, and then joined [TradingView](https://www.tradingview.com/), where I built a multi-agent multimodal [AI copilot](https://www.tradingview.com/blog/en/ai-copilot-now-on-tradingview-61231/) used by 2M+ people a month. Along the way, I earned an M.Sc. in Machine Learning with honours from [ITMO University](https://www.topuniversities.com/universities/itmo-university).",
   ],
 
   tagline: "Visual agents and generative world models for embodied AI.",
