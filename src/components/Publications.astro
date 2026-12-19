@@ -24,7 +24,7 @@ const src = (p: string) => `${base}${p}`.replace(/\/{2,}/g, "/");
           <p class="authors">
             {p.authors.map((a, k) => <>{k > 0 && ", "}{a.me ? <b>{a.name}</b> : a.name}</>)}
           </p>
-          <p class="venue"><i>{p.venue} {p.year}</i>{p.note && <span class="note"> · {p.note}</span>}</p>
+          <p class="venue"><i>{p.venue} {p.year}{p.track && ` ${p.track}`}</i>{p.note && <span class="note"> · {p.note}</span>}</p>
           <div class="links">
             {p.links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
             <button type="button" data-bib={i} aria-expanded="false">BibTeX</button>
