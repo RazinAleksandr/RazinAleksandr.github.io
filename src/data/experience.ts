@@ -1,6 +1,7 @@
 /**
  * Where I've worked, newest first, as a timeline: the years, the place's mark,
- * the title and the place, and at most one line on what I did there.
+ * the title and the place, and one line on what I did there — short enough
+ * to stay on one line on a desktop screen.
  *
  * The mark is one of: `icon` (a brand path from Icon.astro, drawn in `color`),
  * `img` (a file in public/), or neither, which draws a quiet star. `tile` is
@@ -43,7 +44,7 @@ export const experience: Job[] = [
     years: "2025",
     role: "Founder",
     org: "Own startup",
-    line: "Trained diffusion models for ad generation and built video analytics for retail. Acquired in 2025.",
+    line: "Trained diffusion models for ad generation. Acquired in 2025.",
     img: "logos/startup.svg",
     tile: "#111",
   },
@@ -52,7 +53,7 @@ export const experience: Job[] = [
     role: "Research Scientist",
     org: "Huawei",
     href: "https://www.huawei.com/",
-    line: "Video restoration and diffusion models; led quantized post-training of the Mate 70 night-HDR video network.",
+    line: "Diffusion and video restoration models; night-HDR video for the Mate 70.",
     icon: "huawei",
     color: "#c7000b",
   },
@@ -61,6 +62,7 @@ export const experience: Job[] = [
     role: "Research Engineer",
     org: "ITMO University",
     href: QS("itmo-university"),
+    line: "Fine-tuned language models for question answering on programming forums.",
     img: "logos/itmo-mark.svg",
     tile: "#1c1c22",
   },
@@ -69,6 +71,7 @@ export const experience: Job[] = [
     role: "Research Intern",
     org: "Mining University",
     href: QS("saint-petersburg-mining-university"),
+    line: "Perception for a crawler robot that inspects pipelines.",
     img: "logos/mining.png",
   },
   {
@@ -76,7 +79,7 @@ export const experience: Job[] = [
     role: "Mathematics Teaching Assistant",
     org: "Saint Petersburg State University",
     href: QS("saint-petersburg-state-university"),
-    line: "Taught Olympiad-level mathematics and programming to students preparing for university entrance exams.",
+    line: "Taught Olympiad mathematics and programming to university applicants.",
     img: "logos/spbu.svg",
   },
 ];
