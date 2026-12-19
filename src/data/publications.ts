@@ -12,12 +12,10 @@ export type Publication = {
   authors: { name: string; me?: boolean }[];
   venue: string;
   year: string;
-  /** Shown in italics after the year, e.g. "main track". */
-  track?: string;
-  /** Where the title and figure lead: the published paper. Falls back to the first link. */
-  url?: string;
   /** Short note after the venue, e.g. an award. Every entry has `bibtex`. */
   note?: string;
+  /** Where the note links, e.g. the Hugging Face paper page. */
+  noteHref?: string;
   abstract: string;
   image?: string;
   links: { label: string; href: string }[];
@@ -34,17 +32,16 @@ export const publications: Publication[] = [
     ],
     venue: "ECCV",
     year: "2026",
-    track: "main track",
-    url: "https://doi.org/10.1007/978-3-032-37026-6_3",
     note: "#1 Hugging Face Daily Paper",
+    noteHref: "https://huggingface.co/papers/2511.10629",
     abstract:
       "Diffusion models pay for resolution twice: denoising at scale, then post-hoc super-resolution that adds artifacts after decoding. LUA upscales the latent before the single VAE decode instead — a drop-in module with no change to the base model and no extra diffusion stage. 2× faster at 2K and over 20× at 4K, transferable across SDXL, SD3 and FLUX.",
     image: "pubs/lua.jpg",
     links: [
+      { label: "Paper", href: "https://doi.org/10.1007/978-3-032-37026-6_3" },
       { label: "arXiv", href: "https://arxiv.org/abs/2511.10629" },
       { label: "Project page", href: "https://alexrazin.com/latent-upscaling-adapter/" },
       { label: "Code", href: "https://github.com/vaskers5/LUA" },
-      { label: "Hugging Face", href: "https://huggingface.co/papers/2511.10629" },
     ],
     bibtex: `@inproceedings{razin2026lua,
   title     = {LUA: Latent Upscaling Adapter for Diffusion-Based Image Synthesis},
@@ -75,8 +72,7 @@ export const publications: Publication[] = [
       "Fine-tuning pretrained language models on structured, diverse online forum data to improve question answering in the programming domain.",
     image: "pubs/qa-model.png",
     links: [
-      { label: "DOI", href: "https://doi.org/10.17586/2226-1494-2024-24-6-1024-1034" },
-      { label: "Journal", href: "https://ntv.ifmo.ru/en/article/23225/gorbatovskiy_a.v._i_dr.uluchshenie_voprosno-otvetnyh_sistem_v_oblasti_programmirovaniya_s_doobucheniem_yazykovyh_modeley_na_strukturirovannyh_raznorodnyh_dannyh_onlayn-forumov.htm" },
+      { label: "Paper", href: "https://doi.org/10.17586/2226-1494-2024-24-6-1024-1034" },
     ],
     bibtex: `@article{gorbatovski2024qa,
   title   = {Improving question answering in programming domain with pretrained
@@ -106,8 +102,7 @@ export const publications: Publication[] = [
       "A crawling robot for surveying pipelines and metal structures of complex spatial configuration at oil and gas facilities, with on-device perception replacing manual inspection.",
     image: "pubs/robot-crawler.png",
     links: [
-      { label: "DOI", href: "https://doi.org/10.3390/infrastructures7060075" },
-      { label: "MDPI", href: "https://www.mdpi.com/2412-3811/7/6/75" },
+      { label: "Paper", href: "https://doi.org/10.3390/infrastructures7060075" },
     ],
     bibtex: `@article{pshenin2022crawler,
   title   = {Robot Crawler for Surveying Pipelines and Metal Structures of Complex Spatial Configuration},
