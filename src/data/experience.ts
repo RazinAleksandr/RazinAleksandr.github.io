@@ -62,7 +62,7 @@ export const experience: Job[] = [
     role: "Research Engineer",
     org: "ITMO University",
     href: QS("itmo-university"),
-    line: "Built end-to-end ML pipelines, from data labeling to model distillation.",
+    line: "ML engineering across projects, from ETL to model training and deployment.",
     img: "logos/itmo-mark.svg",
     tile: "#1c1c22",
   },
