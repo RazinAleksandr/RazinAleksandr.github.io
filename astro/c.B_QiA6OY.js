@@ -33,7 +33,7 @@ const profile = {
   cv: { file: "cv/Aleksandr_Razin_CV.pdf", updated: "November 2026" }
 };
 
-const $$Astro$2 = createAstro("https://razinaleksandr.github.io");
+const $$Astro$2 = createAstro("https://alexrazin.com");
 const $$Portrait = createComponent(($$result, $$props, $$slots) => {
   const Astro2 = $$result.createAstro($$Astro$2, $$props, $$slots);
   Astro2.self = $$Portrait;
@@ -41,7 +41,7 @@ const $$Portrait = createComponent(($$result, $$props, $$slots) => {
   return renderTemplate`${maybeRenderHead()}<div class="portrait" id="portrait" data-astro-cid-qa7tv6bf> <img${addAttribute(src, "src")}${addAttribute(alt, "alt")} id="portraitImg" width="900" height="900" fetchpriority="high" data-astro-cid-qa7tv6bf> <canvas id="portraitCv" aria-hidden="true" data-astro-cid-qa7tv6bf></canvas> <span class="step mono" id="portraitT" aria-hidden="true" data-astro-cid-qa7tv6bf></span> </div>  ${renderScript($$result, "/home/runner/work/RazinAleksandr.github.io/RazinAleksandr.github.io/src/components/Portrait.astro?astro&type=script&index=0&lang.ts")}`;
 }, "/home/runner/work/RazinAleksandr.github.io/RazinAleksandr.github.io/src/components/Portrait.astro", void 0);
 
-const $$Astro$1 = createAstro("https://razinaleksandr.github.io");
+const $$Astro$1 = createAstro("https://alexrazin.com");
 const $$Icon = createComponent(($$result, $$props, $$slots) => {
   const Astro2 = $$result.createAstro($$Astro$1, $$props, $$slots);
   Astro2.self = $$Icon;
@@ -88,7 +88,7 @@ var __freeze = Object.freeze;
 var __defProp = Object.defineProperty;
 var __template = (cooked, raw) => __freeze(__defProp(cooked, "raw", { value: __freeze(raw || cooked.slice()) }));
 var _a, _b;
-const $$Astro = createAstro("https://razinaleksandr.github.io");
+const $$Astro = createAstro("https://alexrazin.com");
 const $$Base = createComponent(($$result, $$props, $$slots) => {
   const Astro2 = $$result.createAstro($$Astro, $$props, $$slots);
   Astro2.self = $$Base;
