@@ -44,6 +44,8 @@ export const experience: Job[] = [
     role: "Founder",
     org: "Own startup",
     line: "Ad generation and retail video analytics. Acquired in 2025.",
+    img: "logos/startup.svg",
+    tile: "#111",
   },
   {
     years: "2023 – 2025",
@@ -56,7 +58,7 @@ export const experience: Job[] = [
   },
   {
     years: "2022 – 2023",
-    role: "Deep Learning Engineer",
+    role: "Research Engineer",
     org: "ITMO University",
     href: QS("itmo-university"),
     img: "logos/itmo-mark.svg",
@@ -71,7 +73,7 @@ export const experience: Job[] = [
   },
   {
     years: "2020 – 2021",
-    role: "Mathematics Teacher, part-time",
+    role: "Mathematics Teaching Assistant",
     org: "Saint Petersburg State University",
     href: QS("saint-petersburg-state-university"),
     line: "Taught Olympiad-level mathematics and programming to students preparing for university entrance exams.",

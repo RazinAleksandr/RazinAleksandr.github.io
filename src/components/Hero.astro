@@ -1,5 +1,7 @@
 ---
-/** The bio. Who, where now and on what (bold), where before, degree. */
+/**
+ * The bio: who and on what now, what came before as a short list, the degree.
+ */
 import { profile } from "../data/profile";
 import { inlineMd } from "../lib/inline";
 ---
@@ -7,7 +9,14 @@ import { inlineMd } from "../lib/inline";
 <section class="section about" id="about">
   <h2>About me</h2>
   <div class="bio">
-    {profile.intro.map((para) => <p set:html={inlineMd(para)} />)}
+    <p set:html={inlineMd(profile.intro)} />
+    <div>
+      <p set:html={inlineMd(profile.before)} />
+      <ul class="highlights">
+        {profile.highlights.map((h) => <li set:html={inlineMd(h)} />)}
+      </ul>
+    </div>
+    <p class="degree" set:html={inlineMd(profile.degree)} />
   </div>
 </section>
 
@@ -17,4 +26,12 @@ import { inlineMd } from "../lib/inline";
   .bio :global(strong) { color: var(--ink); font-weight: 600; }
   .bio :global(a) { color: var(--accent); border-bottom: 1px solid var(--line-2); }
   .bio :global(a:hover) { color: var(--rose); border-color: var(--rose); }
+
+  .highlights { display: grid; gap: 6px; margin-top: 8px; font-size: 17.5px; line-height: 1.55; }
+  .highlights li { position: relative; padding-left: 22px; }
+  .highlights li::before {
+    content: ""; position: absolute; left: 4px; top: .72em;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+  }
+  .degree { font-size: 17.5px; }
 </style>
