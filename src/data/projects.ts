@@ -11,6 +11,8 @@ export type Project = {
   dates: string;
   blurb: string;
   image: string;
+  /** object-position for the crop, when the centre is not the point */
+  focus?: string;
   links: { label: string; href: string }[];
 };
 
@@ -21,6 +23,7 @@ export const projects: Project[] = [
     blurb:
       "A Mac app for running many Claude Code and Codex agents at once, grouped into Spaces, with an iPhone companion.",
     image: "projects/real.jpg",
+    focus: "left center",
     links: [
       { label: "real-agents.dev", href: "https://real-agents.dev/" },
       { label: "GitHub", href: "https://github.com/RazinAleksandr/real-app" },

@@ -57,9 +57,9 @@ const GA = "G-QX68KTT819";
 const nav = [
   ["home", "Profile", href("")],
   ["news", "News", home ? "#news" : href("#news")],
-  ["awards", "Awards", home ? "#awards" : href("#awards")],
   ["papers", "Papers", home ? "#papers" : href("#papers")],
   ["projects", "Projects", home ? "#projects" : href("#projects")],
+  ["experience", "Experience", home ? "#experience" : href("#experience")],
   ["cv", "CV", href("cv")],
 ];
 
@@ -121,7 +121,6 @@ const nav = [
 
     <div class:list={["wrap", "layout", !withSide && "single"]}>
       {withSide && <p class="seeking">
-        <span class="seeking-dot" aria-hidden="true"></span>
         <span><strong>Looking for a research internship in 2027</strong> in world models, visual agents and digital humans.</span>
         <a href={`mailto:${profile.email}?subject=Research%20internship%202027`}>Get in touch →</a>
       </p>}
@@ -138,11 +137,11 @@ const nav = [
 
         <ul class="contacts">
           <li><a href={`mailto:${profile.email}`}><Icon name="mail" size={15} /> {profile.email}</a></li>
-          <li><a href={profile.links.scholar} target="_blank" rel="noopener"><Icon name="scholar" size={15} /> Google Scholar</a></li>
-          <li><a href={profile.links.github} target="_blank" rel="noopener"><Icon name="github" size={15} /> GitHub</a></li>
           <li><a href={profile.links.linkedin} target="_blank" rel="noopener"><Icon name="linkedin" size={14} /> LinkedIn</a></li>
           <li><a href={profile.links.x} target="_blank" rel="noopener"><Icon name="x" size={15} /> X / Twitter</a></li>
           <li><a href={profile.links.telegram} target="_blank" rel="noopener"><Icon name="telegram" size={15} /> Telegram</a></li>
+          <li><a href={profile.links.scholar} target="_blank" rel="noopener"><Icon name="scholar" size={15} /> Google Scholar</a></li>
+          <li><a href={profile.links.github} target="_blank" rel="noopener"><Icon name="github" size={15} /> GitHub</a></li>
         </ul>
       </aside>}
 
@@ -211,7 +210,6 @@ const nav = [
     border-radius: var(--radius);
   }
   .seeking strong { color: inherit; }
-  .seeking-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--alert); }
   .seeking a { margin-left: auto; color: var(--alert); font-weight: 600; white-space: nowrap; }
   .seeking a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
@@ -238,10 +236,7 @@ const nav = [
   @media (max-width: 880px) {
     .layout { grid-template-columns: 1fr; gap: 28px; padding-top: 28px; }
     .seeking { font-size: 15.5px; padding: 12px 14px; }
-    .seeking { align-items: flex-start; }
-    .seeking-dot { margin-top: 8px; }
-    .seeking > span:not(.seeking-dot) { flex: 1 1 calc(100% - 20px); min-width: 0; }
-    .seeking a { margin-left: 20px; }
+    .seeking a { margin-left: 0; }
     .side {
       position: static;
       grid-template-columns: 112px minmax(0, 1fr);
