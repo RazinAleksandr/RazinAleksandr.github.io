@@ -36,7 +36,7 @@ export const publications: Publication[] = [
     image: "pubs/lua.jpg",
     links: [
       { label: "arXiv", href: "https://arxiv.org/abs/2511.10629" },
-      { label: "Project page", href: "https://razinaleksandr.github.io/latent-upscaling-adapter/" },
+      { label: "Project page", href: "https://alexrazin.com/latent-upscaling-adapter/" },
       { label: "Code", href: "https://github.com/vaskers5/LUA" },
       { label: "Hugging Face", href: "https://huggingface.co/papers/2511.10629" },
     ],

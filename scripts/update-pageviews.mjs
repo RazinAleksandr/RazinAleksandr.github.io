@@ -2,7 +2,9 @@ import { GoogleAuth } from "google-auth-library";
 import { writeFile } from "node:fs/promises";
 
 const output = new URL("../public/views.json", import.meta.url);
-const site = "https://razinaleksandr.github.io";
+const site = "https://alexrazin.com";
+// Views count on every host the site has been served from, old address included.
+const hosts = ["alexrazin.com", "www.alexrazin.com", "razinaleksandr.github.io"];
 const property = process.env.GA_PROPERTY_ID;
 const credentials = process.env.GA_SERVICE_ACCOUNT_JSON;
 const keyFile = process.env.GOOGLE_APPLICATION_CREDENTIALS;
@@ -46,7 +48,7 @@ try {
       metrics: [{ name: "screenPageViews" }],
       dimensionFilter: {
         andGroup: { expressions: [
-          { filter: { fieldName: "hostName", stringFilter: { matchType: "EXACT", value: new URL(site).hostname } } },
+          { filter: { fieldName: "hostName", inListFilter: { values: hosts } } },
           { notExpression: { filter: { fieldName: "pagePath", stringFilter: { matchType: "FULL_REGEXP", value: "/next(/.*)?" } } } },
         ] },
       },

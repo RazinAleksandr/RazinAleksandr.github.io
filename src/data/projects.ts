@@ -36,7 +36,7 @@ export const projects: Project[] = [
       "A drop-in adapter that upscales the latent before decoding: single-pass 2K/4K synthesis. ECCV 2026.",
     image: "projects/lua.jpg",
     links: [
-      { label: "Project page", href: "https://razinaleksandr.github.io/latent-upscaling-adapter/" },
+      { label: "Project page", href: "https://alexrazin.com/latent-upscaling-adapter/" },
       { label: "Code", href: "https://github.com/vaskers5/LUA" },
     ],
   },
