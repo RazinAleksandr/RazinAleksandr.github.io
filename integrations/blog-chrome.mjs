@@ -1,10 +1,12 @@
 // Standalone blog posts in public/blog/<slug>/ are generated elsewhere and must
 // not be edited by hand. After the build, give each built copy the site's thin
-// top bar (back to the Blog section, theme switch with the site's saved theme)
-// and favicon. The files in public/ stay untouched.
+// top bar (back to the Blog section, theme switch with the site's saved theme),
+// favicon and analytics (src/analytics.mjs), so every post is counted like the
+// other pages. The files in public/ stay untouched.
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
+import { ANALYTICS_HTML } from "../src/analytics.mjs";
 
 const HEAD = `<script>(()=>{const t=localStorage.getItem("theme");document.documentElement.dataset.theme=t==="dark"||t==="light"?t:"light"})()</script>
 <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png"><link rel="apple-touch-icon" href="/icon-180.png">
@@ -35,7 +37,7 @@ export default function blogChrome() {
           try { html = await readFile(file, "utf8"); } catch { continue; }
           if (html.includes('class="site-bar"')) continue;
           if (!html.includes("</head>") || !/<body[^>]*>/.test(html)) { logger.warn(`blog/${slug}: no </head> or <body>, left as is`); continue; }
-          html = html.replace("</head>", `${HEAD}</head>`).replace(/<body[^>]*>/, (m) => `${m}\n${BAR}`);
+          html = html.replace("</head>", `${HEAD}${ANALYTICS_HTML}</head>`).replace(/<body[^>]*>/, (m) => `${m}\n${BAR}`);
           await writeFile(file, html);
           logger.info(`blog/${slug}: top bar added`);
         }
