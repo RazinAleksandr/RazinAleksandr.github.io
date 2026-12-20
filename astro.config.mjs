@@ -2,12 +2,18 @@
 import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
+import blogChrome from "./integrations/blog-chrome.mjs";
 
 export default defineConfig({
   site: "https://alexrazin.com",
   base: "/",
   trailingSlash: "ignore",
-  integrations: [mdx(), sitemap()],
+  integrations: [
+    mdx(),
+    // Standalone posts in public/blog/ are not Astro pages: list them by hand.
+    sitemap({ customPages: ["https://alexrazin.com/blog/fourier-wavelet-losses/"] }),
+    blogChrome(),
+  ],
   vite: {
     build: {
       rollupOptions: {
