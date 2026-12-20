@@ -52,6 +52,8 @@ const bingVerification = import.meta.env.BING_SITE_VERIFICATION;
 // the same place. Loaded in production only: a dev server left open all day
 // would otherwise file every reload as a visit.
 const GA = "G-QX68KTT819";
+// Cloudflare Web Analytics for alexrazin.com (the beacon token, not a secret).
+const CF_BEACON = "a2f2c7eb6ba548c3a2f6d4c86bd2fa7f";
 
 
 const nav = [
@@ -103,6 +105,10 @@ const nav = [
           window.gtag("js", new Date());
           window.gtag("config", GA);
         </script>
+        {/* Cloudflare Web Analytics: no cookies, so it also counts the
+            visitors whose blockers stop GA. The token is public by design. */}
+        <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={`{"token": "${CF_BEACON}"}`}></script>
       </>
     )}
   </head>
