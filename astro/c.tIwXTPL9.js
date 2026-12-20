@@ -4,6 +4,15 @@ import 'piccolore';
 import 'clsx';
 import { readFile } from 'node:fs/promises';
 
+// The site's analytics ids, shared by the page layout (src/layouts/Base.astro) and the standalone blog posts
+// (integrations/blog-chrome.mjs), so every page is counted the same way.
+
+// The GA4 property the Jekyll site reported to, so the history continues in the same place.
+const GA = "G-QX68KTT819";
+// Cloudflare Web Analytics for alexrazin.com: no cookies, so it also counts the visitors whose blockers stop GA.
+// The beacon token is public by design.
+const CF_BEACON = "a2f2c7eb6ba548c3a2f6d4c86bd2fa7f";
+
 const profile = {
   name: "Aleksandr Razin",
   first: "Aleksandr",
@@ -130,8 +139,6 @@ const $$Base = createComponent(($$result, $$props, $$slots) => {
   };
   const googleVerification = process.env.GOOGLE_SITE_VERIFICATION;
   const bingVerification = process.env.BING_SITE_VERIFICATION;
-  const GA = "G-QX68KTT819";
-  const CF_BEACON = "a2f2c7eb6ba548c3a2f6d4c86bd2fa7f";
   const nav = [
     ["home", "Profile", href("")],
     ["experience", "Experience", home ? "#experience" : href("#experience")],
