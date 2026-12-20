@@ -11,7 +11,7 @@ export default defineConfig({
   integrations: [
     mdx(),
     // Standalone posts in public/blog/ are not Astro pages: list them by hand.
-    sitemap({ customPages: ["https://alexrazin.com/blog/fourier-wavelet-losses/"] }),
+    sitemap({ customPages: ["https://alexrazin.com/blog/frequency-losses-diffusion/"] }),
     blogChrome(),
   ],
   vite: {
