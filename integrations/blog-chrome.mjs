@@ -35,7 +35,7 @@ export default function blogChrome() {
           const file = join(blog, slug, "index.html");
           let html;
           try { html = await readFile(file, "utf8"); } catch { continue; }
-          if (html.includes('class="site-bar"')) continue;
+          if (html.includes('class="site-bar"') || html.includes('http-equiv="refresh"')) continue; // done, or a redirect stub
           if (!html.includes("</head>") || !/<body[^>]*>/.test(html)) { logger.warn(`blog/${slug}: no </head> or <body>, left as is`); continue; }
           html = html.replace("</head>", `${HEAD}${ANALYTICS_HTML}</head>`).replace(/<body[^>]*>/, (m) => `${m}\n${BAR}`);
           await writeFile(file, html);
